@@ -230,7 +230,7 @@ input{flex:1;font:16px Barlow,sans-serif;min-height:48px;border-radius:12px;bord
 <div id="xch" class="xch"><div class="xbox"><b style="font:700 22px 'Barlow Condensed',sans-serif">Échange</b><div class="sub">Touchez un objet pour le passer de l'autre côté.</div><div class="xcols"><div id="xa"></div><div id="xb"></div></div><button class="gold" id="xdone">Terminer</button></div></div>
 <div id="fbx" class="xch"><div class="xbox"><b style="font:700 22px 'Barlow Condensed',sans-serif">Commentaire sur le jeu</b><div class="sub" id="fbctx"></div>
 <textarea id="fbt" rows="4" maxlength="3000" aria-label="Votre commentaire" style="width:100%;margin:10px 0;font:16px Barlow,sans-serif;border-radius:12px;border:2px solid #2d5f68;background:#0c2227;color:var(--ink);padding:10px;resize:vertical"></textarea>
-<label class="sub" id="fbshotl" style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><input type="checkbox" id="fbshot" checked style="width:22px;height:22px;flex:none;min-height:0"> Joindre une capture de la carte (bug)</label><div class="sub" id="fbmsg" role="status" style="min-height:20px"></div><div class="row"><button class="small" id="fbno">Annuler</button><button class="gold" id="fbgo">Envoyer à Claude</button></div></div></div>
+<label class="sub" id="fbshotl" style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><input type="checkbox" id="fbshot" checked style="width:22px;height:22px;flex:none;min-height:0"> Joindre une capture de la carte (bug)</label><div id="fbtokw" style="display:none;margin:4px 0 8px"><div class="sub">Première fois sur ce téléphone : colle ta clé GitHub (elle reste sur cet appareil).</div><input id="fbtok" type="password" autocomplete="off" placeholder="github_pat_…" style="width:100%;margin-top:6px;font:15px Barlow,sans-serif;border-radius:10px;border:2px solid #2d5f68;background:#0c2227;color:var(--ink);padding:8px"></div><div class="sub" id="fbmsg" role="status" style="min-height:20px"></div><div class="row"><button class="small" id="fbno">Annuler</button><button class="gold" id="fbgo">Envoyer</button></div></div></div>
 <div class="xch" id="gpk"><div class="xbox gpbox" role="dialog" aria-modal="true" aria-labelledby="gpt"><div class="row" style="flex-wrap:nowrap;justify-content:space-between"><b id="gpt"></b><button class="small" id="gpx">Fermer</button></div><div id="gpb"></div></div></div>
 <div class="xch" id="skm"><div class="xbox skbox"><div class="row" style="flex-wrap:nowrap"><b id="skt"></b><button class="small" id="skx">Fermer</button></div><div class="seg" id="sktabs" role="tablist"><button data-t="tree">Arbre de compétences</button><button data-t="apt">Aptitudes</button></div><div id="skb"></div></div></div>
 <div id="over"><h2 id="ovt"></h2><div id="res"></div><button class="gold" id="back">Retour au phare</button></div>
@@ -3968,14 +3968,26 @@ function draw(now){if(phase&&units&&units.length&&grid&&grid.length===W*H)try{up
 /* ---------- Commentaire libre ---------- */
 let fbFrom='base';const CMT=(window.claude&&claude.use)?claude.use('comments').catch(()=>null):Promise.resolve(null),AST=(window.claude&&claude.use)?claude.use('assets').catch(()=>null):Promise.resolve(null);
 function fbContext(){if(fbFrom==='game'&&MAP)return 'Mission '+(prof.missions+1)+' · '+MAP.name+' · tour '+turn+(sel?' · '+sel.name+' sélectionné·e':'');return 'Au phare'+(prof?' · '+prof.name+' · mission '+(prof.missions+1):'')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(!b)return;fbFrom=b.dataset.fb;const GHm=/github\.io$/.test(location.hostname);$('fbctx').textContent='Contexte joint : '+fbContext()+(GHm?'. Ouvre un ticket GitHub pré-rempli : appuie sur « Submit new issue ». Claude le lit dans l\'heure.':'. Envoyé directement à Claude, qui le traite.');$('fbshotl').style.display=fbFrom==='game'&&!GHm?'flex':'none';$('fbmsg').textContent='';$('fbgo').disabled=false;$('fbx').classList.add('on');setTimeout(()=>$('fbt').focus(),50)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(!b)return;fbFrom=b.dataset.fb;const GHm=/github\.io$/.test(location.hostname);$('fbctx').textContent='Contexte joint : '+fbContext()+(GHm?'. Envoyé directement depuis le jeu ; Claude le traite dans l\'heure.':'. Envoyé directement à Claude, qui le traite.');$('fbshotl').style.display=fbFrom==='game'?'flex':'none';$('fbtokw').style.display=GHm&&!localStorage.getItem('brisants.ghtok')?'block':'none';$('fbmsg').textContent='';$('fbgo').disabled=false;$('fbx').classList.add('on');setTimeout(()=>$('fbt').focus(),50)});
 $('fbno').onclick=()=>$('fbx').classList.remove('on');
 $('fbgo').onclick=async()=>{const t=$('fbt').value.trim();if(!t){$('fbmsg').textContent='Écrivez quelque chose d\'abord.';return}
-  /* appli installée (GitHub Pages) : le commentaire devient un ticket GitHub pré-rempli, relevé chaque heure par Claude */
-  if(/github\.io$/.test(location.hostname)){const ctx=fbContext(),title=t.replace(/\s+/g,' ').slice(0,70)+(t.length>70?'…':''),
-      body=t+'\n\n---\nContexte : '+ctx+'\nVersion : '+(typeof BUILD!=='undefined'?BUILD:'?')+' · écran '+innerWidth+'×'+innerHeight+(fbFrom==='game'?' · zoom '+Math.round((typeof zoom!=='undefined'?zoom:1)*100)+' %':'')+'\nEnvoyé depuis l\'appli Brisants.';
-    window.open('https://github.com/simonlionelsamuel-gif/brisants/issues/new?labels=retour&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),'_blank');
-    $('fbt').value='';$('fbx').classList.remove('on');banner('Ticket prêt : valide-le sur GitHub');return}
+  /* appli installée (GitHub Pages) : le commentaire part directement en ticket GitHub (API), avec la capture si demandée ; Claude les relève chaque heure */
+  if(/github\.io$/.test(location.hostname)){const RP='https://api.github.com/repos/simonlionelsamuel-gif/brisants';
+    let tok=localStorage.getItem('brisants.ghtok');const ti=$('fbtok').value.trim();if(ti){tok=ti;localStorage.setItem('brisants.ghtok',ti);$('fbtok').value=''}
+    if(!tok){$('fbtokw').style.display='block';$('fbmsg').textContent='Il manque la clé GitHub. Votre texte est gardé.';return}
+    const H={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'};
+    $('fbgo').disabled=true;$('fbmsg').textContent='Envoi…';
+    try{const ctx=fbContext(),title=t.replace(/\s+/g,' ').slice(0,70)+(t.length>70?'…':'');let img='';
+      if(fbFrom==='game'&&$('fbshot').checked){try{$('fbmsg').textContent='Envoi de la capture…';const blob=await new Promise(r=>$('cv').toBlob(r,'image/jpeg',.82));const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+        const fn='retours/'+new Date().toISOString().replace(/[:.]/g,'-')+'.jpg',r=await fetch(RP+'/contents/'+fn,{method:'PUT',headers:H,body:JSON.stringify({message:'Capture de retour',content:b64,branch:'retours'})});
+        if(r.ok)img='\n\n![capture](https://raw.githubusercontent.com/simonlionelsamuel-gif/brisants/retours/'+fn+')';else img='\n\n(capture non envoyée : '+r.status+')'}catch(e){img='\n\n(capture impossible)'}}
+      const body=t+img+'\n\n---\nContexte : '+ctx+'\nVersion : '+(typeof BUILD!=='undefined'?BUILD:'?')+' · écran '+innerWidth+'×'+innerHeight+'\nEnvoyé depuis l\'appli Brisants.';
+      const r=await fetch(RP+'/issues',{method:'POST',headers:H,body:JSON.stringify({title,body,labels:['retour']})});
+      if(r.status===401||r.status===403){localStorage.removeItem('brisants.ghtok');$('fbtokw').style.display='block';throw{code:'clé refusée ('+r.status+'), recolle-la'}}
+      if(!r.ok)throw{code:'GitHub '+r.status};
+      $('fbt').value='';$('fbx').classList.remove('on');$('fbgo').disabled=false;banner('Commentaire envoyé')}
+    catch(e){$('fbgo').disabled=false;$('fbmsg').textContent='Pas envoyé ('+(e&&e.code||'réseau')+'). Votre texte est gardé.'}
+    return}
   const c=await CMT;if(!c){$('fbmsg').textContent='Les commentaires ne sont pas disponibles ici. Votre texte est gardé.';return}
   $('fbgo').disabled=true;$('fbmsg').textContent='Envoi à Claude…';
   try{const anchor=await c.anchorFor(fbFrom==='game'?$('cv'):$('base'));let shot='';
@@ -3985,7 +3997,7 @@ $('fbgo').onclick=async()=>{const t=$('fbt').value.trim();if(!t){$('fbmsg').text
     $('fbt').value='';$('fbx').classList.remove('on');banner('Commentaire envoyé')}
   catch(e){$('fbgo').disabled=false;$('fbmsg').textContent=e&&e.code==='consent_required'?'Autorisez la page à commenter pour vous, puis renvoyez. Votre texte est gardé.':'Pas envoyé ('+(e&&e.code||'erreur')+'). Votre texte est gardé.'}};
 /* ---------- Version installable (GitHub Pages) : plein écran, icône, avis de mise à jour ---------- */
-const BUILD='v30.1';
+const BUILD='v30.2';
 (function(){const GH=/github\.io$/.test(location.hostname);if(!GH)return;document.documentElement.classList.add('gh');
   const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
   const ap=document.createElement('link');ap.rel='apple-touch-icon';ap.href='icon-192.png';document.head.appendChild(ap);
