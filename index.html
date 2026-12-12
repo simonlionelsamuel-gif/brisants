@@ -2404,7 +2404,7 @@ $('slots').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='renin')renOk(renI);i
 $('slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ren){renI=renI===+b.dataset.ren?-1:+b.dataset.ren;renderHome();const n=$('renin');if(n){n.focus();n.select()}return}
   if(b.dataset.renok){renOk(+b.dataset.renok);return}
-  if(b.dataset.open){prof=profiles[+b.dataset.open];fixRoster(prof);save();renderBase();show('base')}
+  if(b.dataset.open){prof=profiles[+b.dataset.open];fixRoster(prof);save();renderBase();show('base');try{localStorage.setItem('brisants.last',b.dataset.open)}catch(e){}loadRun()}
   if(b.dataset.del){if(b.dataset.c){profiles.splice(+b.dataset.del,1);save();renderHome()}else{b.dataset.c=1;b.textContent='Confirmer ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Supprimer'}},3000)}}};
 $('newp').onsubmit=e=>{e.preventDefault();let n=1;while(profiles.some(p=>p.name==='Partie '+n))n++;
   profiles.push({name:'Partie '+n,missions:0,wins:0,stock:{},roster:genRoster()});save();renderHome()};
@@ -2695,7 +2695,7 @@ function startMission(){
     u.aim+=(A.kill||0)+(any('radio')?5:0);u.maxhp+=(A.hurt||0)>>1;u.hp+=(A.hurt||0)>>1;u.mob+=Math.floor((A.jump||0)/3)+(any('vent')?1:0);
     const xc=((A.reload||0)>>1)+(any('munition')?1:0)+(has(u,'barda')?1:0);u.clip+=xc;u.ammo+=xc;if(has(u,'tireur'))u.w={...u.w,opt:Math.min(u.w.range,u.w.opt+2)};
     if(has(u,'pharma'))u.heals+=2;if(!has(u,'trousse')&&['distance','stimulant','adrenaline','brancard'].some(id=>has(u,id)))u.heals+=1}}
-  $('gt').textContent=m.name;$('gt').title=m.name;sel=units.find(u=>u.side==='p');resize();centerOn(sel,true);ui();
+  $('gt').textContent=m.name;$('gt').title=m.name;sel=units.find(u=>u.side==='p');resize();centerOn(sel,true);ui();saveRun();
 }
 function reach(u,max){
   /* murs fins : un mur plein bloque ; un muret, une clôture ou une fenêtre s'enjambent pour 1 case de déplacement en plus */
@@ -2982,7 +2982,7 @@ function checkEnd(){
   if(!MAP.evac&&(!alive('e').length||(MAP&&MAP.main==='boss'&&!units.some(u=>u.boss&&u.hp>0)))){obj.main=true;accomplish(alive('e').length?'Chef abattu':'Zone nettoyée')}
 }
 function finish(win){
-  if(over)return;over=true;prof.missions++;if(win)prof.wins++;
+  if(over)return;over=true;clearRun();prof.missions++;if(win)prof.wins++;
   const m=MAP,secOk=win&&secDone(m);prof.choice=null;let xtTxt='';
   if(obj.found){prof.extra=prof.extra||[];const nm=obj.found[2].replace('{n}',m.name.replace(/^(Le |La |Les |L')/,''));if(!prof.extra.some(e=>e.name===nm)){prof.extra.push({name:nm,kind:obj.found[0],seed:Math.floor(Math.random()*1e6)});xtTxt='<p class="sub" style="color:#7fe0d0">Zone découverte : <b>'+esc(nm)+'</b>. Elle apparaît dans les missions, avec un butin plus riche.</p>'}}
   if(m.extra!=null&&win&&prof.extra){prof.extra.splice(m.extra,1);xtTxt+='<p class="lvup">Zone explorée et vidée.</p>'}
@@ -3021,7 +3021,23 @@ function finish(win){
   setTimeout(()=>$('over').classList.add('on'),600);
 }
 function nextUnit(){const n=alive('p').find(u=>u.ap>0);sel=n||null;target=null;preview=null;mode=null;if(sel)centerOn(sel,true)}
-async function act(f){if(busy||phase!=='player'||over)return;busy=true;await f();busy=false;if(sel&&sel.ap<=0)nextUnit();ui()}
+async function act(f){if(busy||phase!=='player'||over)return;busy=true;await f();busy=false;if(sel&&sel.ap<=0)nextUnit();ui();saveRun()}
+/* ---------- Mission en cours sauvegardée après chaque action : elle survit à un rechargement (mise à jour de l'appli, fermeture) ---------- */
+const RUNK=()=>'brisants.run.'+profiles.indexOf(prof);
+function saveRun(){try{if(!prof||!MAP||over||busy||phase!=='player'||!units)return;const U=units;
+  const d={v:1,build:typeof BUILD!=='undefined'?BUILD:'',mapIdx,map:MAP,grid,hgt,units:U,items,obj,turn,zip,smoke:[...smoke],shotLog,VR,sel:U.indexOf(sel),
+    E:ET?{t:Array.from(ET),b:Array.from(EZB),z:Array.from(EZT),s:[...EST]}:null};
+  localStorage.setItem(RUNK(),JSON.stringify(d,function(k,v){if(v&&typeof v==='object'&&this!==U&&k!==''){const i=U.indexOf(v);if(i>=0)return {__u:i}}return v}));
+  localStorage.setItem('brisants.last',String(profiles.indexOf(prof)))}catch(e){console.warn('saveRun',e)}}
+function clearRun(){try{if(prof)localStorage.removeItem(RUNK())}catch(e){}}
+function loadRun(){let raw=null;try{raw=localStorage.getItem(RUNK())}catch(e){}if(!raw)return false;
+  try{const d=JSON.parse(raw),fix=o=>{if(Array.isArray(o)){for(let i=0;i<o.length;i++)o[i]=fix(o[i]);return o}if(o&&typeof o==='object'){const ks=Object.keys(o);if(ks.length===1&&ks[0]==='__u')return d.units[o.__u];for(const k of ks)o[k]=fix(o[k]);return o}return o};
+    for(const u of d.units)for(const k of Object.keys(u))u[k]=fix(u[k]);d.items=fix(d.items);d.obj=fix(d.obj);
+    const m=d.map;mapIdx=d.mapIdx;W=m.W;H=m.H;GROUND=m.G;propAt=m.pr;MAP=m;grid=d.grid;hgt=d.hgt;units=d.units;items=d.items;obj=d.obj;turn=d.turn;zip=d.zip;smoke=new Map(d.smoke||[]);shotLog=d.shotLog||[];VR=d.VR||11;
+    fogKey='';sel=units[d.sel]&&units[d.sel].side==='p'?units[d.sel]:units.find(u=>u.side==='p'&&u.hp>0);target=preview=null;mode=null;phase='player';busy=false;fx=[];over=false;
+    if(d.E){ET=Uint8Array.from(d.E.t);EZB=Float32Array.from(d.E.b);EZT=Float32Array.from(d.E.z);EST=new Map(d.E.s)}else loadEdges(m);
+    LOSG=null;GL=null;buildObsH();$('gt').textContent=m.name;$('gt').title=m.name;show('game');resize();centerOn(sel,true);ui();setTimeout(renderSlog,0);setTimeout(()=>banner('Mission reprise'),300);return true}
+  catch(e){console.warn('loadRun',e);clearRun();return false}}
 async function enemyTurn(){
   phase='enemy';sel=target=preview=null;ui();banner('Tour des Rouilleurs');await sleep(900);
   for(const e of alive('e')){
@@ -3076,7 +3092,7 @@ async function enemyTurn(){
   if((MAP.main==='hold'&&turn%2===0)||(MAP.tw==='renforts'&&turn===2)){const nw=spawnE(MAP.main==='hold'&&turn>=4&&prof.missions>=2&&Math.random()<.5?'cogneur':'rodeur',2);if(nw.length){banner('Renforts Rouilleurs !');await sleep(800)}}
   turn++;if(MAP.tw==='orage'&&Math.random()<.35){for(const e of alive('e'))e.revealT=turn;banner('Éclair ! Tous les Rouilleurs sont visibles');await sleep(700)}
   for(const p of alive('p')){p.ap=2;p.guard=false;p.moved=false;p.shots=0;p.pat2=false;const rg=px(p,'regen');if(rg&&p.hp<p.maxhp){p.hp=Math.min(p.maxhp,p.hp+rg);text(p.x,p.y,'+'+rg+' PV','#5fd08a')}}
-  phase='player';nextUnit();ui();banner(MAP.main==='hold'?'À vous · tenir encore '+(MAP.hold-turn+1)+' tour'+(MAP.hold-turn+1>1?'s':''):'À vous');
+  phase='player';nextUnit();ui();saveRun();banner(MAP.main==='hold'?'À vous · tenir encore '+(MAP.hold-turn+1)+' tour'+(MAP.hold-turn+1>1?'s':''):'À vous');
 }
 const grenOf=u=>u?(u.gren&&u.gren.n>0?u.gren.k:(u.bag.find(k=>GEAR[k]&&GEAR[k].gren)?GEAR[u.bag.find(k=>GEAR[k]&&GEAR[k].gren)].gren:null)):null;
 const grenCount=u=>(u.gren?u.gren.n:0)+u.bag.filter(k=>GEAR[k]&&GEAR[k].gren).length;
@@ -3270,7 +3286,7 @@ $('skill').onclick=()=>{const s=sel;if(!s)return;const sk=skillState();
     await frameAction(s,t);t.hp=Math.min(t.maxhp,t.hp+v);s.heals--;s.ap--;text(t.x,t.y,'+'+v,'#5fd08a');stat(s,'heal');if(t!==s)gain(s,1,'help');if(has(s,'adrenaline')&&t!==s){t.ap=Math.min(2,t.ap+1);text(t.x,t.y+.5,'+1 action','#ffd34d')}await sleep(500);await unframe()});
   else if(has(s,'rafale')&&canShoot(s)){s.rafale--;fire({mod:15,dmg:2})}};
 $('end').onclick=()=>{if(busy||phase!=='player'||over)return;busy=true;enemyTurn().finally(()=>{busy=false;ui()})};
-$('quit').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){delete b.dataset.c;b.textContent='Quitter';over=true;try{renderBase()}catch(err){console.error(err)}show('base')}else{b.dataset.c=1;b.textContent='Sûr ?';setTimeout(()=>{delete b.dataset.c;b.textContent='Quitter'},3000)}};
+$('quit').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){delete b.dataset.c;b.textContent='Quitter';over=true;clearRun();try{renderBase()}catch(err){console.error(err)}show('base')}else{b.dataset.c=1;b.textContent='Sûr ?';setTimeout(()=>{delete b.dataset.c;b.textContent='Quitter'},3000)}};
 
 /* ---------- Caméra ---------- */
 function clampCam(c){
@@ -3997,7 +4013,7 @@ $('fbgo').onclick=async()=>{const t=$('fbt').value.trim();if(!t){$('fbmsg').text
     $('fbt').value='';$('fbx').classList.remove('on');banner('Commentaire envoyé')}
   catch(e){$('fbgo').disabled=false;$('fbmsg').textContent=e&&e.code==='consent_required'?'Autorisez la page à commenter pour vous, puis renvoyez. Votre texte est gardé.':'Pas envoyé ('+(e&&e.code||'erreur')+'). Votre texte est gardé.'}};
 /* ---------- Version installable (GitHub Pages) : plein écran, icône, avis de mise à jour ---------- */
-const BUILD='v30.2';
+const BUILD='v30.3';
 (function(){const GH=/github\.io$/.test(location.hostname);if(!GH)return;document.documentElement.classList.add('gh');
   const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
   const ap=document.createElement('link');ap.rel='apple-touch-icon';ap.href='icon-192.png';document.head.appendChild(ap);
@@ -4010,6 +4026,7 @@ const BUILD='v30.2';
   check();setInterval(check,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
   const tag=document.createElement('div');tag.id='bld';tag.textContent=BUILD;document.body.appendChild(tag)})();
 renderHome();requestAnimationFrame(draw);
+try{const li=localStorage.getItem('brisants.last');if(li!=null&&profiles[+li]&&localStorage.getItem('brisants.run.'+li)){prof=profiles[+li];fixRoster(prof);renderBase();show('base');loadRun()}}catch(e){console.warn(e)}
 if(document.fonts)document.fonts.ready.then(()=>ui());
 }
 </script>
