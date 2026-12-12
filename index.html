@@ -3984,7 +3984,7 @@ const BUILD='v30';
 (function(){const GH=/github\.io$/.test(location.hostname);if(!GH)return;document.documentElement.classList.add('gh');
   const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
   const ap=document.createElement('link');ap.rel='apple-touch-icon';ap.href='icon-192.png';document.head.appendChild(ap);
-  const mt=document.createElement('meta');mt.name='theme-color';mt.content='#14262b';document.head.appendChild(mt);
+  const mt=document.createElement('meta');mt.name='theme-color';mt.content='#0f2a30';document.head.appendChild(mt);
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   let shown=false;
   async function check(){if(shown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD)show(j)}catch(e){}}
