@@ -3985,7 +3985,7 @@ $('fbgo').onclick=async()=>{const t=$('fbt').value.trim();if(!t){$('fbmsg').text
     $('fbt').value='';$('fbx').classList.remove('on');banner('Commentaire envoyé')}
   catch(e){$('fbgo').disabled=false;$('fbmsg').textContent=e&&e.code==='consent_required'?'Autorisez la page à commenter pour vous, puis renvoyez. Votre texte est gardé.':'Pas envoyé ('+(e&&e.code||'erreur')+'). Votre texte est gardé.'}};
 /* ---------- Version installable (GitHub Pages) : plein écran, icône, avis de mise à jour ---------- */
-const BUILD='v30';
+const BUILD='v30.1';
 (function(){const GH=/github\.io$/.test(location.hostname);if(!GH)return;document.documentElement.classList.add('gh');
   const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
   const ap=document.createElement('link');ap.rel='apple-touch-icon';ap.href='icon-192.png';document.head.appendChild(ap);
