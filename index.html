@@ -111,7 +111,7 @@ input{flex:1;font:16px Barlow,sans-serif;min-height:48px;border-radius:12px;bord
 .gpic.sm{width:30px;height:30px;flex:none!important;border-radius:8px}.wsrow .gpic.sm+div{flex:1}
 .rbtns.one{grid-template-columns:1fr!important;display:grid}.rbtns.one button{width:100%}
 .cavev{margin-top:8px;border-radius:12px;border:1px solid #d8cfa855;overflow:hidden;background:#0f1f33}.cvin{position:relative;aspect-ratio:400/1500}.cvin img{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}.cvin svg{position:absolute;left:0;top:0;width:100%;height:100%}.cavev .cab,.cavev .cabw{transition:transform 1.4s cubic-bezier(.45,0,.3,1);pointer-events:none}.cavev .zone{cursor:pointer}.cavev .zone:focus{outline:none}.cavev .hot{fill:transparent}.cavev .hot.on{fill:#ffe9a816;stroke:none}.cavev .zl{font:700 9.4px 'Barlow Condensed',Barlow,sans-serif;fill:#f1ead8}.cavev .zs{font:600 6.4px Barlow,sans-serif;fill:#c9d6cf}.cavev .zone.on .zl{fill:#ffd34d}
-.camp{width:100%;height:auto;display:block;margin-top:8px;border-radius:12px;border:1px solid #d8cfa855}.camp .zone{cursor:pointer}.camp .zone:focus{outline:none}.camp .zl{font:700 8.6px Barlow,sans-serif;fill:#f1ead8}.camp .zs{font:600 6.6px Barlow,sans-serif;fill:#c9b27a}.camp .zone.on .zl{fill:#ffd34d}.camp .beam{transform-origin:300px 21px;animation:beam 5s ease-in-out infinite alternate}@keyframes beam{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}@media (prefers-reduced-motion:reduce){.camp .beam{animation:none}}.zpan>.row+.wsrow>div>b,.zpan>.sub+.wsrow>div>b{display:none}.zmg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.zmg button{min-height:40px;font-size:14px;text-align:left}.zpan{margin-top:10px;padding:10px;border-radius:10px;background:#0c242a;border:1px solid #ffd34d55}
+.camp{width:100%;height:auto;display:block;margin-top:8px;border-radius:12px;border:1px solid #d8cfa855}.camp .zone{cursor:pointer}.camp .zone:focus{outline:none}.camp .zl{font:700 8.6px Barlow,sans-serif;fill:#f1ead8}.camp .zs{font:600 6.6px Barlow,sans-serif;fill:#c9b27a}.camp .zone.on .zl{fill:#ffd34d}.camp .beam{transform-origin:300px 21px;animation:beam 5s ease-in-out infinite alternate}@keyframes beam{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}@media (prefers-reduced-motion:reduce){.camp .beam{animation:none}}.zpan>.row+.wsrow>div>b,.zpan>.sub+.wsrow:not(.crafted):not(.rc2)>div>b{display:none}.zmg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.zmg button{min-height:40px;font-size:14px;text-align:left}.zpan{margin-top:10px;padding:10px;border-radius:10px;background:#0c242a;border:1px solid #ffd34d55}
 .cline{display:flex;flex-wrap:wrap;gap:3px 4px;align-items:center;margin-top:3px;font-size:12px}.ck{padding:1px 6px;border-radius:9px;background:#132f36;border:1px solid #2a5058;white-space:nowrap}.ck.ok{color:#8fd8a0;border-color:#2f6a45}.ck.no{color:#ffb0a4;border-color:#8a3a30}.ck i{font-style:normal;color:#ff6b5b;font-weight:700}.cmiss{color:#ff8a7a;font-weight:700;white-space:nowrap}.cok{color:#8fd8a0;font-weight:700}
 .wsrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}.wsrow>div{flex:1}.wsrow button{flex:none}.wsrow.rec{margin-left:6px;padding-left:10px;border-left:2px solid #2d5f68}
 .xch{position:fixed;inset:0;background:#0a1d21f0;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}.xch.on{display:flex}.xbox{background:var(--panel);border-radius:14px;padding:14px;width:min(520px,100%)}
@@ -152,6 +152,10 @@ input{flex:1;font:16px Barlow,sans-serif;min-height:48px;border-radius:12px;bord
 #res div{padding:6px 0;border-bottom:1px solid #2d5f68}
 .lvup{color:var(--gold);font-weight:600}
 .board .zoom{display:none!important}/* zoom au pincement/molette seulement */
+/* fabrication : compteur vert, lignes compactes, objet fabriqué qui s'illumine */
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:.25s;z-index:9997;background:#0c2227f2;border:2px solid var(--gold);border-radius:12px;padding:10px 16px;font:700 17px 'Barlow Condensed',sans-serif;color:var(--ink);pointer-events:none;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+.okc{display:inline-block;margin-left:6px;padding:0 7px;border-radius:9px;background:#1f6b3a;color:#bff5cf;font:700 13px Barlow,sans-serif}.rc2 .sub{font-size:12px;line-height:1.3}.rc2 b{font-size:15px}.rq{font:600 11px Barlow,sans-serif}.rc2 .cline{font-size:11px}
+.crafted{animation:cfl 1.6s ease-out}@keyframes cfl{0%{background:#e7b43c;transform:scale(1.04)}30%{background:#e7b43c55}100%{background:transparent;transform:none}}
 #base>header{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -2px;padding-top:calc(4px + env(safe-area-inset-top));box-shadow:0 6px 10px -6px #0009}
 #upd{position:fixed;left:8px;right:8px;top:calc(22px + env(safe-area-inset-top));box-sizing:border-box;max-width:calc(100vw - 16px);z-index:9999;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#1f3a40;border:1px solid #e7b43c;border-radius:12px;padding:10px 12px;color:#f1ead8;font:600 14px Barlow,sans-serif;box-shadow:0 6px 20px #0008}
 #upd>span{flex:1 1 auto;min-width:0;line-height:1.25}#upd small{display:block;font:500 12px Barlow,sans-serif;opacity:.85;margin-top:2px;overflow-wrap:anywhere}#upd button{flex:none;white-space:nowrap;background:#e7b43c;color:#1b1408;border:0;border-radius:8px;padding:8px 14px;font:700 14px Barlow,sans-serif;min-height:0}
@@ -1114,7 +1118,7 @@ let GEAR={lunette:{n:'Lunette de visée',s:'Lunette',slot:'arme',size:1,d:'+8 % 
 masque:{n:'Masque à gaz',s:'Masque',slot:'tete',size:1,d:'+1 PV max, +3 % de visée. Dans la brume : +2 cases de vue et +5 % de visée.',cost:{tissu:1,huile:1,circuit:1},ws:'infirmerie',loot:1},
 plastron:{n:'Plastron de Rouilleur',s:'Plastron',slot:'torse',size:3,d:'+4 PV max, −1 case de déplacement.',cost:{ferraille:4,circuit:1},ws:'forge',loot:1},
 gants:{n:'Gants d\'abordage',s:'Gants',slot:'mains',size:1,d:'+4 % de visée.',cost:{tissu:2,huile:1},ws:'forge',mod:'cordage',loot:1},
-bottes:{n:'Bottes de pont',s:'Bottes',slot:'jambes',size:1,d:'+1 case de déplacement.',cost:{tissu:1,ferraille:2},ws:'forge',mod:'cordage',loot:1},
+bottes:{n:'Bottes de pont',s:'Bottes',slot:'pieds',size:1,d:'+1 case de déplacement.',cost:{tissu:1,ferraille:2},ws:'forge',mod:'cordage',loot:1},
 casque:{n:'Casque de scaphandre',s:'Casque',slot:'tete',size:2,d:'+1 PV max.',cost:{ferraille:2},ws:'forge'},
 kit:{n:'Kit de soin',s:'Kit soin',slot:'jambes',size:1,d:'Trousse de cuisse : +1 soin par mission, utilisable sans la compétence Trousse.',cost:{tissu:2,huile:1},ws:'infirmerie'},
 pantalon:{n:'Pantalon de marin',s:'Pantalon',slot:'jambes',size:1,d:'+1 case de déplacement.',cost:{tissu:2,huile:1},ws:'forge',mod:'cordage'},
@@ -1175,7 +1179,7 @@ sel:['Bombe de sel','Sel','1 dégât et corrosion : −15 % de visée pendant 2 
 for(const [k,[n,sh,d,c]] of Object.entries(GRN))GEAR['g_'+k]={n,s:sh,slot:'gren',size:1,d:d+' Ceinture : 2 lancers par mission (portée 6, zone 3×3).',cost:c,ws:'forge',mod:'poudriere',gren:k};
 /* ---------- Rareté par objet : bonus tirés au butin / à la fabrication ---------- */
 const QST={a:['visée',' %',2,1],h:['PV max','',1,2],m:['déplacement',' case',1,3],c:['munitions','',1,2],d:['dégâts','',1,3],r:['portée','',1,2],x:['critique',' %',5,1]};
-const QSLOT={wpn:'adcrx',arme:'ac',tete:'ha',torse:'ha',mains:'ah',jambes:'mh',sac:'ha'};
+const QSLOT={wpn:'adcrx',arme:'ac',tete:'ha',torse:'ha',mains:'ah',jambes:'mh',pieds:'mh',sac:'ha'};
 const QTIER=[['Commun','#8a9499'],['Peu commun','#5fbf5a'],['Rare','#4a8fe0'],['Épique','#a65fe8'],['Légendaire','#e7b43c']];
 const baseK=k=>typeof k==='string'&&k.includes('~')?k.slice(0,k.indexOf('~')):k;
 function qOf(k){const b={};if(typeof k!=='string'||!k.includes('~'))return {b,p:0};const s=k.slice(k.indexOf('~')+1);let p=0;for(const m of s.matchAll(/([a-z])(\d+)/g)){const [n,,step,cost]=QST[m[1]]||[];if(!n)continue;b[m[1]]=+m[2];p+=(+m[2]/step)*cost}return {b,p}}
@@ -1249,12 +1253,12 @@ WS.stockage={n:'Magasin',d:'Grand hangar de stockage en bois et tôle, avec pala
    soute:{n:'Soute à munitions',d:'+6 cases au casier Munitions et grenades (Magasin niveau 2)',cost:{acier:1,plomb:1,bois:2},lvl:2,st:['mun',6]},armoires:{n:'Armoires d\'équipement',d:'+8 cases au casier Équipement (Magasin niveau 2)',cost:{bois:3,cuir:1,clous:1},lvl:2,st:['gear',8]},
    atelierp:{n:'Atelier de peinture',d:'Le peintre clandestin du marché noir propose 2 peintures de plus à chaque étal (Magasin niveau 3)',cost:{bois:2,huile:1,verre:1},lvl:3},palan:{n:'Palan et chariot',d:'+4 cases à tous les casiers (Magasin niveau 3)',cost:{corde:3,engrenage:2,acier:1},lvl:3,st:['all',4]}}};
 const stashCap=(c,base)=>{if(prof&&prof.ws&&prof.ws.reserve&&prof.ws.reserve.state==='built')base+=RESV[c]||0;const st=prof&&prof.ws&&prof.ws.stockage;if(!st||(st.state!=='built'&&!(st.lvl>1)))return base;const L=st.state==='built'?(st.lvl||1):(st.lvl||1)-1;let b=L*({comp:6,wpn:2,mun:2,gear:3,skin:2}[c]||0);for(const [e,x] of Object.entries(WS.stockage.eq))if((st.eq||{})[e]&&x.st&&(x.st[0]===c||x.st[0]==='all'))b+=x.st[1];return base+b};
-const SLOTN={wpn:'Arme',mun:'Balles',gren:'Grenade',arme:'Modules',mo_opt:'Optique',mo_can:'Bouche',mo_cro:'Crosse',mo_poi:'Poignée',mo_cha:'Chargeur',tete:'Tête',torse:'Torse',mains:'Mains',jambes:'Pantalon',sac:'Sac à dos'};
+const SLOTN={wpn:'Arme',mun:'Balles',gren:'Grenade',arme:'Modules',mo_opt:'Optique',mo_can:'Bouche',mo_cro:'Crosse',mo_poi:'Poignée',mo_cha:'Chargeur',tete:'Tête',torse:'Torse',mains:'Mains',jambes:'Jambes',pieds:'Pieds',sac:'Sac à dos'};
 const OLDSL={prot:1,util:1,mod:1},hasG=(u,g)=>!!(u&&u.gear&&Object.values(u.gear).includes(g)),bagCap=u=>BAGCAP+(hasG(u,'sacmarin')?3:0)+(u&&u.gear?gsum(Object.values(u.gear).filter(Boolean),'bag'):0)+2*nbv(u,'loot')+(has(u,'barda')?3:0)+av(u,'loot')+px(u,'bag');
-const DOLL={wpn:[0,0],mun:[0,0],gren:[0,0],arme:[0,0],tete:[56,2],torse:[56,62],mains:[4,92],jambes:[56,122],sac:[108,62]};
+const DOLL={wpn:[0,0],mun:[0,0],gren:[0,0],arme:[0,0],tete:[56,2],torse:[56,62],mains:[4,92],jambes:[56,122],pieds:[56,152],sac:[108,62]};
 const GIC={tete:'<path d="M6 15a6 6 0 0 1 12 0v2H6z"/><path d="M9 17v2h6v-2" fill="none"/><circle cx="12" cy="13" r="2.2" fill="currentColor" opacity=".35"/>',
  torse:'<path d="M8 5l4 2 4-2 3 3-2 3v8H7v-8L5 8z"/>',mains:'<path d="M8 20v-8l-1.5-3.5a1 1 0 0 1 1.8-.9L10 11V5a1 1 0 0 1 2 0v5-6a1 1 0 0 1 2 0v6-5a1 1 0 0 1 2 0v6-3a1 1 0 0 1 2 0v6c0 4-2 6-5 6z"/>',
- jambes:'<path d="M7 4h10l1 16h-4l-2-10-2 10H6z"/>',sac:'<rect x="6" y="7" width="12" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 13h6" fill="none"/>',
+ jambes:'<path d="M7 4h10l1 16h-4l-2-10-2 10H6z"/>',pieds:'<path d="M8 4h5v9l6 3v4H6v-4l2-1z"/>',sac:'<rect x="6" y="7" width="12" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 13h6" fill="none"/>',
  wpn:'<path d="M3 11h13l2-2h3v3h-3l-1 1h-4l-1 4H9l1-4H3z"/>',arme:'<circle cx="12" cy="12" r="6" fill="none" stroke-width="2"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5" stroke-width="2"/>',mun:'<path d="M6 20V10l2-4 2 4v10zM11 20V10l2-4 2 4v10zM16 20V10l2-4 2 4v10z"/>',gren:'<circle cx="12" cy="14" r="6"/><path d="M10 8h4v-2h-4zM14 6l3-2" fill="none" stroke-width="1.6"/>'};
 const DSVG='<svg class="dsil" width="152" height="190" viewBox="0 0 152 190" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c5a63"/><stop offset="1" stop-color="#1b3d44"/></linearGradient></defs><g fill="url(#dg)"><circle cx="78" cy="22" r="15"/><path d="M58 44q20-8 40 0l6 52q-26 6-52 0z"/><path d="M58 48q-14 10-22 46l9 3q8-26 17-34zM98 48q14 10 22 46l-9 3q-8-26-17-34z"/><path d="M56 98h44l-4 80h-14l-4-56-4 56H60z"/></g></svg>';
 function dollHTML(k,r){r.skin=r.skin||{};const own=Object.keys(prof.skins||{}).filter(id=>prof.skins[id]>0&&SKINS[id]);return '<div class="doll" role="group" aria-label="Équipement de '+esc(r.first)+'">'+DSVG+Object.entries(DOLL).filter(([sl])=>sl!=='arme').map(([sl,[x,y]])=>{if(sl==='arme'){const M=modsOf(r),n=Object.keys(M).length,cap=mCap(r.gear.wpn),fr=MTK.some(t=>mMounts(r.gear.wpn).includes(t)&&!M[t]&&ownOpts('mo_'+t).length)&&n<cap;return '<label class="gs'+(n?' on':fr?' can':'')+'" data-mods="'+k+'" style="left:'+x+'px;top:'+y+'px" title="Modules montés sur l\'arme : '+n+'/'+cap+'"><span class="gi'+(n?' it':'')+'"'+(n?(()=>{/* cadre = rareté du meilleur module monté, comme les autres emplacements */const rc=Object.values(M).map(gRar).sort((a,b)=>QTIER.findIndex(q=>q[0]===b[0])-QTIER.findIndex(q=>q[0]===a[0]))[0][1];return ' style="border-color:'+rc+';box-shadow:0 0 0 1px '+rc+'66,0 2px 6px #0006"'})():'')+'>'+(n?'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'+(GEARD[baseK(Object.values(M)[0])]||(()=>''))(GEAR[Object.values(M)[0]].mat||'mDk')+'</svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>')+(fr?'<i class="gdot"></i>':'')+'</span><span class="gc">Mod. '+n+'/'+cap+'</span></label>'}const cur=r.gear[sl],opts=ownOpts(sl,cur),can=!cur&&opts.length,skn=r.skin[sl],hasIt=cur||sl==='wpn';
@@ -1467,7 +1471,7 @@ Object.assign(COMPD,{
   reticle:(x,y,r=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#mGl)" stroke="url(#mBr)" stroke-width=".6"/>'+ln('M'+(x-r)+' '+y+'h'+(2*r)+'M'+x+' '+(y-r)+'v'+(2*r),'#c0392b',.25),
   buttons:(x,y0,n,dy=2.6)=>{let s='';for(let i=0;i<n;i++)s+=rv(x,y0+i*dy,.42,'mBr');return s},
   epaul:(x,y)=>pp('M'+(x-2)+' '+y+'h4v1.4h-4z','mBr')+ln('M'+(x-1.8)+' '+(y+1.4)+'v1.2M'+(x-.6)+' '+(y+1.4)+'v1.2M'+(x+.6)+' '+(y+1.4)+'v1.2M'+(x+1.8)+' '+(y+1.4)+'v1.2','#e7b43c',.35)};
- const FAMN={casq:['tete','Casques','mMet'],coif:['tete','Couvre-chefs','mCl'],gil:['torse','Gilets','mCl'],arm:['torse','Armures','mMet'],mant:['torse','Manteaux','mCl'],gant:['mains','Gants','mLe'],bot:['jambes','Bottes','mLe'],pant:['jambes','Pantalons','mCl'],sac:['sac','Sacs et ceintures','mCl'],mod:['arme','Modules d\'arme','mDk']};
+ const FAMN={casq:['tete','Casques','mMet'],coif:['tete','Couvre-chefs','mCl'],gil:['torse','Gilets','mCl'],arm:['torse','Armures','mMet'],mant:['torse','Manteaux','mCl'],gant:['mains','Gants','mLe'],bot:['pieds','Bottes','mLe'],pant:['jambes','Pantalons','mCl'],sac:['sac','Sacs et ceintures','mCl'],mod:['arme','Modules d\'arme','mDk']};
  /* [clé, nom, court, famille, base, matière, détails, effets, coût, options] ; options : m=module requis, l=butin (plan à étudier), u=légendaire unique, w=atelier */
  const L=[
  ['h_dock','Casque de docker','Casque docker','casq',0,'mDk',[['rust',7,11],['rust',16,13,1],['riv',4.4,18.6,8,18.6,12,18.6,16,18.6,19.6,18.6]],{hp:1},{ferraille:2,clous:1}],
@@ -1579,7 +1583,9 @@ Object.assign(COMPD,{
   if(f.mob)o.push(inner&&f.mob>0?'pas de perte de déplacement':sg(f.mob)+' '+(Math.abs(f.mob)>1?'cases':'case')+' de déplacement');
   if(f.clip)o.push('+'+pl(f.clip,'munition','munitions'));if(f.heals)o.push('+'+pl(f.heals,'soin','soins')+' par mission');if(f.bag)o.push('+'+pl(f.bag,'place','places')+' dans le sac');
   let s=o.join(', ');if(s)s=s[0].toUpperCase()+s.slice(1)+'.';
-  if(f.wx){const g={};for(const [w,e] of Object.entries(f.wx)){const t=fxTxt(e,1).replace(/\.$/,'');(g[t]=g[t]||[]).push(w)}
+  if(f.wx){const g={};for(const [w,e] of Object.entries(f.wx)){/* bonus de météo : ils s'AJOUTENT au bonus permanent ; on donne le total quand les deux portent sur la même chose */
+    const tot=Object.keys(e).filter(k=>f[k]&&typeof f[k]==='number'&&['aim','def','vr','far','still','mob','arm'].includes(k)).map(k=>{const v=f[k]+e[k];return k==='def'?'−'+v+' % d\'être touché':k==='aim'?'+'+v+' % de visée':k==='vr'?'+'+v+' cases de vue':k==='mob'?'+'+v+' cases de déplacement':k==='arm'?'armure '+v:'+'+v+' %'});
+    const t='en plus, '+fxTxt(e,1).replace(/\.$/,'').replace(/^./,c=>c.toLowerCase())+(tot.length?' (au total '+tot.join(', ')+')':'');(g[t]=g[t]||[]).push(w)}
    for(const [t,ws] of Object.entries(g)){const lw=ws.map((w,i)=>i?WXN[w][0].toLowerCase()+WXN[w].slice(1):WXN[w]),lab=lw.length===1?lw[0]:lw.slice(0,-1).join(', ')+' ou '+lw[lw.length-1];
     s+=(s?' ':'')+lab+' : '+t[0].toLowerCase()+t.slice(1)+'.'}}
   return s};
@@ -1695,10 +1701,10 @@ function itemSVG(g0,sk,w=24,mods,empt){const g=baseK(g0),G=GEAR[g]||{},rc=g==='d
   return '<svg viewBox="0 0 24 24" width="'+w+'" height="'+w+'" aria-hidden="true">'+defs+body+(G.loot&&!G.slot.match(/wpn/)?'<circle cx="21.4" cy="2.6" r="1.6" fill="'+rc+'" stroke="#120e0a" stroke-width=".35"/>':'')+'</svg>'}
 const compSVG=(k,w=24)=>'<svg viewBox="0 0 24 24" width="'+w+'" height="'+w+'" aria-hidden="true">'+(COMPD[k]?COMPD[k]():'')+'</svg>';
 const GCATS=['Armes','Munitions','Grenades','Protections','Équipement','Modules d\'arme','Divers'];
-const gCat=g=>{const G=GEAR[g]||{},sl=G.slot;if(sl==='wpn'){const f=(WEAPONS[g]||{}).fam;return 'Armes · '+((FAM[f]||{}).n||'Fusil')}return sl==='mun'?'Munitions':sl==='gren'?'Grenades':sl==='tete'||sl==='torse'?'Protections'+(G.cat?' · '+G.cat:''):sl==='mains'||sl==='jambes'||sl==='sac'?'Équipement'+(G.cat?' · '+G.cat:''):sl==='arme'?'Modules d\'arme'+(G.mt?' · '+MT[G.mt]:''):'Divers'};
+const gCat=g=>{const G=GEAR[g]||{},sl=G.slot;if(sl==='wpn'){const f=(WEAPONS[g]||{}).fam;return 'Armes · '+((FAM[f]||{}).n||'Fusil')}return sl==='mun'?'Munitions':sl==='gren'?'Grenades':sl==='tete'||sl==='torse'?'Protections'+(G.cat?' · '+G.cat:''):sl==='mains'||sl==='jambes'||sl==='pieds'||sl==='sac'?'Équipement'+(G.cat?' · '+G.cat:''):sl==='arme'?'Modules d\'arme'+(G.mt?' · '+MT[G.mt]:''):'Divers'};
 const gCatO=c=>{const i=GCATS.findIndex(x=>c.startsWith(x));return (i<0?9:i)*100+(c.length>6?Object.keys(FAM).findIndex(f=>c.endsWith(FAM[f].n)):0)};
 /* groupe une liste en sous-catégories ; open : catégories ouvertes */
-function grouped(list,cat,row,cls='scat'){const G={};for(const x of list)(G[cat(x)]=G[cat(x)]||[]).push(x);return Object.keys(G).sort((a,b)=>gCatO(a)-gCatO(b)||a.localeCompare(b)).map(c=>'<details class="'+cls+'"'+(Object.keys(G).length<=2?' open':'')+'><summary>'+c+' <span>'+G[c].length+'</span></summary>'+G[c].map(row).join('')+'</details>').join('')}
+function grouped(list,cat,row,cls='scat',okf=null){const G={};for(const x of list)(G[cat(x)]=G[cat(x)]||[]).push(x);return Object.keys(G).sort((a,b)=>gCatO(a)-gCatO(b)||a.localeCompare(b)).map(c=>'<details class="'+cls+'"'+(Object.keys(G).length<=2?' open':'')+'><summary>'+c+' <span>'+G[c].length+'</span>'+(okf?(()=>{const k=G[c].filter(okf).length;return k?'<span class="okc" title="fabricables maintenant">'+k+' ✓</span>':''})():'')+'</summary>'+G[c].map(row).join('')+'</details>').join('')}
 let gpS=null,craftMsg=null;
 /* bonus de fabrication : jamais deux fabrications avec bonus d'affilée, et jamais deux fois le même bonus de suite */
 function craftQ(g){const last=prof.lastQ||'';let nk=g;if(!last){for(let i=0;i<12;i++){nk=rollQ(g);const c=nk.includes('~')?nk.slice(nk.indexOf('~')+1):'';if(!c||c!==prof.prevQ)break;nk=g}}
@@ -1763,7 +1769,7 @@ const recruit=(f,l)=>({first:f,last:l,seed:Math.floor(Math.random()*1e6),xp:0,lv
 function genRoster(){const f=[...FIRST].sort(()=>Math.random()-.5),l=[...LAST].sort(()=>Math.random()-.5);
   return Object.fromEntries('ABCD'.split('').map((k,i)=>[k,recruit(f[i],l[i])]))}
 function newRecruit(){const used=Object.values(prof.roster).map(r=>r.first);const f=FIRST.filter(n=>!used.includes(n)),pk=a=>a[Math.floor(Math.random()*a.length)];return recruit(pk(f.length?f:FIRST),pk(LAST))}
-function fixRoster(p){p.armory=p.armory||{};p.ws=p.ws||{};if(p.resv===undefined){if(p.missions>0&&!p.ws.reserve)p.ws.reserve={state:'built'};p.resv=1}if(p.ws.cordage){if(p.ws.cordage.state==='built'){p.ws.forge=p.ws.forge||{state:'built'};p.ws.forge.eq=p.ws.forge.eq||{};p.ws.forge.eq.cordage=1}delete p.ws.cordage}const g=genRoster();for(const k in p.roster){const r=p.roster[k];if(!r.first){r.first=g[k].first;r.last=g[k].last;r.seed=g[k].seed}r.stats=r.stats||{};r.recent=r.recent||[];r.nick=r.nick||'';if(!r.nickAuto){r.nickAuto=1;autoNick(r)}r.mast=r.mast||{fusil:5,cordes:0};r.gear=r.gear||{};for(const o in OLDSL){const g=r.gear[o];if(g){delete r.gear[o];if(GEAR[g]){const ns=GEAR[g].slot;if(r.gear[ns])p.armory[g]=(p.armory[g]||0)+1;else r.gear[ns]=g}}}if(r.gear.arme){const g=r.gear.arme;delete r.gear.arme;const sl=GEAR[g]?gSlot(g):null;if(sl&&sl.startsWith('mo_')&&!r.gear[sl])r.gear[sl]=g;else p.armory[g]=(p.armory[g]||0)+1}{const pv=prof;prof=p;fixMods(r);prof=pv}r.wnd=r.wnd||0;delete r.rest;delete r.weapon}p.stock=p.stock||{};p.ws=p.ws||{};p.armory=p.armory||{};p.memorial=p.memorial||[];if(!p.skins){p.skins={};for(let i=0;i<6;i++)p.skins[rndSkin()]=1}if(!p.gift50){p.gift50=1;for(const g of ['w_pistolet0','w_pompe0','m_perf','m_exp'])p.armory[g]=(p.armory[g]||0)+1}if(p.ease===undefined){const d=p.memorial.filter(x=>x.mission===p.missions).length;p.ease=d>=2?2:d?1:0}}
+function fixRoster(p){p.armory=p.armory||{};p.ws=p.ws||{};if(p.resv===undefined){if(p.missions>0&&!p.ws.reserve)p.ws.reserve={state:'built'};p.resv=1}if(p.ws.cordage){if(p.ws.cordage.state==='built'){p.ws.forge=p.ws.forge||{state:'built'};p.ws.forge.eq=p.ws.forge.eq||{};p.ws.forge.eq.cordage=1}delete p.ws.cordage}const g=genRoster();for(const k in p.roster){const r=p.roster[k];if(!r.first){r.first=g[k].first;r.last=g[k].last;r.seed=g[k].seed}r.stats=r.stats||{};r.recent=r.recent||[];r.nick=r.nick||'';if(!r.nickAuto){r.nickAuto=1;autoNick(r)}r.mast=r.mast||{fusil:5,cordes:0};r.gear=r.gear||{};for(const o in OLDSL){const g=r.gear[o];if(g){delete r.gear[o];if(GEAR[g]){const ns=GEAR[g].slot;if(r.gear[ns])p.armory[g]=(p.armory[g]||0)+1;else r.gear[ns]=g}}}if(r.gear.arme){const g=r.gear.arme;delete r.gear.arme;const sl=GEAR[g]?gSlot(g):null;if(sl&&sl.startsWith('mo_')&&!r.gear[sl])r.gear[sl]=g;else p.armory[g]=(p.armory[g]||0)+1}{const pv=prof;prof=p;fixMods(r);prof=pv}{const gj=r.gear.jambes;if(gj&&GEAR[gj]&&GEAR[gj].slot==='pieds'){delete r.gear.jambes;if(r.gear.pieds)p.armory[gj]=(p.armory[gj]||0)+1;else r.gear.pieds=gj}}r.wnd=r.wnd||0;delete r.rest;delete r.weapon}p.stock=p.stock||{};p.ws=p.ws||{};p.armory=p.armory||{};p.memorial=p.memorial||[];if(!p.skins){p.skins={};for(let i=0;i<6;i++)p.skins[rndSkin()]=1}if(!p.gift50){p.gift50=1;for(const g of ['w_pistolet0','w_pompe0','m_perf','m_exp'])p.armory[g]=(p.armory[g]||0)+1}if(p.ease===undefined){const d=p.memorial.filter(x=>x.mission===p.missions).length;p.ease=d>=2?2:d?1:0}}
 const fullName=r=>r.first+(r.nick?' « '+r.nick+' » ':' ')+r.last;
 const PN={};for(const p of PERKL)PN[p[0]]=p;
 const LV=[0,0,10,26,46,72,104,142,186];for(let l=9;l<=99;l++)LV[l]=LV[l-1]+(LV[l-1]-LV[l-2])+6;const MAXLV=99;/* plus de plafond de niveau en pratique */
@@ -2228,7 +2234,9 @@ function genMap(R,n,v=0,excl=[],F=null){const dif=vDif(n,v)-(prof.ease||0)-(v===
     for(let yy=y;yy<y+bh;yy++)for(let xx=x;xx<x+bw;xx++)pr[I(xx,yy)]=pi;
     /* pourtour : [case dehors, case dedans] */
     const per=[];for(let xx=x;xx<x+bw;xx++){per.push([xx,y-1,xx,y]);per.push([xx,y+bh,xx,y+bh-1])}for(let yy=y;yy<y+bh;yy++){per.push([x-1,yy,x,yy]);per.push([x+bw,yy,x+bw-1,yy])}
-    const okOut=q=>inb(q[0],q[1])&&g[I(q[0],q[1])]==='.',doors=new Set();const cand=per.filter(okOut);const nd=Math.min(cand.length,ri(1,2));for(let d2=0;d2<nd;d2++)doors.add(cand[Math.floor(R()*cand.length)]);
+    const okOut=q=>inb(q[0],q[1])&&g[I(q[0],q[1])]==='.',doors=new Set();const cand=per.filter(okOut);/* portes logiques : 1 ou 2, jamais sur le même côté (la 2e de préférence en face), jamais dans un angle */
+    const side=q=>q[1]===y-1?0:q[1]===y+bh?2:q[0]===x-1?3:1,corner=q=>(q[2]===x||q[2]===x+bw-1)&&(q[3]===y||q[3]===y+bh-1),c2=cand.filter(q=>!corner(q)),C=c2.length?c2:cand;
+    if(C.length){const d1=C[Math.floor(R()*C.length)];doors.add(d1);if(R()<.5){const opp=C.filter(q=>side(q)===(side(d1)+2)%4),oth=C.filter(q=>side(q)!==side(d1)),L2=opp.length?opp:oth;if(L2.length)doors.add(L2[Math.floor(R()*L2.length)])}}
     const dIn=new Set([...doors].map(q=>I(q[2],q[3])));
     for(const q of per){if(!inb(q[0],q[1]))continue;const t=doors.has(q)?5:R()<.24?4:2;setE(q[0],q[1],q[2],q[3],t,'bat',wall+'|'+b[3],h0,h0+tall)}
     const P={id:'bat',x,y,w:bw,h:bh,v,b,name:b[1],lv,tall,wc:wall};
@@ -2251,7 +2259,7 @@ function genMap(R,n,v=0,excl=[],F=null){const dif=vDif(n,v)-(prof.ease||0)-(v===
     if(!sd.length)continue;const [sx,sy,dx,dy]=pick(sd),pi=props.length;i++;
     for(let yy=y;yy<y+bh;yy++)for(let xx=x;xx<x+bw;xx++){hh[I(xx,yy)]=2;pr[I(xx,yy)]=pi}
     hh[I(sx,sy)]=1;pr[I(sx,sy)]=pi;props.push({id:'toit',x,y,w:bw,h:bh,st:[sx,sy,dx,dy],v:Math.floor(R()*4),name:pick(TN)})}}
-  const target=Math.round((w*h-VOID.size)*(bk==='village'?.22:.18));let filled=0,tries=0;
+  const target=Math.round((w*h-VOID.size)*(bk==='village'?.15:.12));/* moins chargé (retour Lionel : on doit pouvoir circuler) */let filled=0,tries=0;
   const EDGEP={cloture:[3,'cloture',.9],haie:[3,'haie',.9],muret:[3,'muret',.9],murbrique:[1,'brique',1.7],palissade:[1,'palissade',1.7],barbeles:[3,'barbeles',.9],rambarde:[3,'rambarde',.9],murbeton:[3,'beton',.9],barricade:[3,'barricade',.9],grillage:[3,'grillage',.9],digue:[1,'digue',1.6]};
   const placeEdge=(id)=>{const [t,st,eh]=EDGEP[id],L=ri(2,4),hz=R()<.5,x=ri(0,w-1-(hz?L-1:0)),y=ri(0,h-1-(hz?0:L-1));const run=[];
     for(let i=0;i<L;i++){const ax=hz?x+i:x,ay=hz?y:y+i,bx=hz?ax:ax+1,by=hz?ay+1:ay;if(!inb(ax,ay)||!inb(bx,by))return false;const ka=I(ax,ay),kb=I(bx,by);
@@ -2263,6 +2271,12 @@ function genMap(R,n,v=0,excl=[],F=null){const dif=vDif(n,v)-(prof.ease||0)-(v===
       if(!inb(xx,yy))continue;const k=I(xx,yy),inside=xx>=x&&yy>=y&&xx<x+pw&&yy<y+ph;
       if(inside&&(g[k]!=='.'||hh[k]!==h0||safe(xx,yy)||pr[k]>=0))ok=false;
       if(!inside&&pr[k]>=0&&PROPS[props[pr[k]].id].c==='H')ok=false}
+    if(!ok)return false;
+    /* circulation : on refuse un objet qui laisserait une case libre voisine coincée (3 côtés bloqués) ou qui fermerait un couloir d'une case */
+    {const inF=(xx,yy)=>xx>=x&&yy>=y&&xx<x+pw&&yy<y+ph,bl=(xx,yy)=>!inb(xx,yy)||inF(xx,yy)||g[I(xx,yy)]!=='.';
+     for(let yy=y-1;yy<=y+ph&&ok;yy++)for(let xx=x-1;xx<=x+pw&&ok;xx++){if(inF(xx,yy)||!inb(xx,yy)||g[I(xx,yy)]!=='.')continue;
+       const nb=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>bl(xx+dx,yy+dy)||(inb(xx+dx,yy+dy)&&E.has(eK(xx,yy,xx+dx,yy+dy)))).length;if(nb>=3)ok=false;
+       if(ok&&((bl(xx-1,yy)&&bl(xx+1,yy))||(bl(xx,yy-1)&&bl(xx,yy+1)))&&!((xx-1<0||xx+1>=w)||(yy-1<0||yy+1>=h)))ok=false}}
     if(!ok)return false;
     const pi=props.length;props.push({id,x,y,w:pw,h:ph,v:Math.floor(R()*5)});
     for(let yy=y;yy<y+ph;yy++)for(let xx=x;xx<x+pw;xx++){g[I(xx,yy)]=P.c;pr[I(xx,yy)]=pi}filled+=pw*ph;return true};
@@ -2479,6 +2493,7 @@ function itemDetail(k){const G=GEAR[k],[rn,rc]=gRar(k),known=!G.loot||(prof.plan
   if(w&&w.fam)h+=mastBlock(w.fam);
   const q=qTxt(k);h+='<div class="sub" style="margin-top:6px">'+(w?'':esc(GEAR_RAW[baseK(k)].d||''))+(q?' <b style="color:'+rc+'">Bonus : '+q+'.</b>':'')+'</div><div class="sub">Démontage : '+costTxt(salv(k))+'.'+(G.loot?(known?' Plan connu.':' Plan inconnu.'):'')+'</div>';
   h+='<div class="ibt">'+(cmpable(k)?'<button class="small" data-cmp="1">'+(stCmp?'Fermer la comparaison':'Comparer')+'</button>':'')+'<button class="small" data-salv="'+k+'">Démonter</button>'+(((prof.ws.marche||{}).eq||{}).receleur?'<button class="small" data-sell="'+k+'">Vendre '+sellP(k)+' ⛁</button>':'')+(G.loot&&!known&&!G.uniq?'<button class="small" data-study="'+k+'"'+(lab?'':' disabled')+'>Étudier'+(lab?'':' (laboratoire)')+'</button>':'')+'</div>';
+  if(G.uniq)h+='<div class="sub" style="font-size:12px;margin-top:4px;color:#e7b43c">Légendaire : pièce unique, on ne peut pas l\'étudier (aucun plan possible). On peut la porter, la démonter ou la vendre.</div>';
   if(stCmp){const sl=G.slot,peers=[];const T=stashTiles();for(const c in T)for(const x of T[c])if(x.t==='gear'&&x.k!==k&&slotOf(x.k)===sl&&!peers.includes(x.k))peers.push(x.k);const worn=wornList(sl);
     h+='<div style="margin-top:8px;border-top:1px solid #1e3c43;padding-top:6px"><b style="font-size:13px">Comparer avec</b> <span class="sub">'+(peers.length?'touche un objet en pointillé doré dans le coffre ('+peers.length+')':'aucun autre objet de ce type dans le coffre')+(worn.length?' ou un objet porté :':'')+'</span>';
     if(worn.length)h+='<div class="wch">'+worn.map(o=>'<button data-cmpw="'+esc(o.k)+'|'+esc(o.who)+'" style="--rc:'+gRar(o.k)[1]+'"'+(stCmp.w===o.k&&stCmp.lbl===o.who?' class="on"':'')+'>'+esc(o.who)+' · '+esc(GEAR[o.k].s||GEAR[o.k].n)+'</button>').join('')+'</div>';
@@ -2567,7 +2582,7 @@ function _renderBase(){
     let h='<div class="wsrow"><div><b>'+w.n+'</b><div class="sub">'+(!st?costHTML(w.cost):st.state==='build'?(st.lvl>1?'Agrandissement au niveau '+st.lvl:'En construction')+' : prêt après la prochaine mission.':'Construit'+(w.up?', niveau '+(st.lvl||1):'')+'.')+(w.d?' '+w.d:'')+(id==='infirmerie'?' Soins au phare : '+healRate()+' PV par mission (1 sans infirmerie).':'')+'</div></div>'+(!st?'<button class="small" data-build="'+id+'"'+(afford(w.cost)?'':' disabled')+'>Construire</button>':'')+'</div>';
     if(st&&st.state==='built'&&w.up&&w.up[(st.lvl||1)+1]){const c=w.up[(st.lvl||1)+1];h+='<div class="wsrow rec"><div><b>Agrandir au niveau '+((st.lvl||1)+1)+'</b><div class="sub">'+costHTML(c)+' Prêt après la prochaine mission.</div></div><button class="small" data-up="'+id+'"'+(afford(c)?'':' disabled')+'>Agrandir</button></div>'}
     if(st&&st.state==='built'&&w.eq)h+='<div class="gph" style="margin-top:12px">Modules ('+Object.keys(w.eq).filter(e=>(st.eq||{})[e]).length+'/'+Object.keys(w.eq).length+')</div>'+Object.entries(w.eq).map(([eid,e])=>'<div class="wsrow rec"><div><b>'+e.n+'</b><div class="sub">'+e.d+'. '+(st.eq&&st.eq[eid]?'Installé.':costHTML(e.cost,(st.lvl||1)<(e.lvl||1)?'Bâtiment niveau '+(e.lvl||1)+' requis.':''))+'</div></div>'+(st.eq&&st.eq[eid]?'':'<button class="small" data-eq="'+id+':'+eid+'"'+(afford(e.cost)&&(st.lvl||1)>=(e.lvl||1)?'':' disabled')+'>Installer</button>')+'</div>').join('');
-    if(st&&(st.state==='built'||st.lvl>1)){const rc=Object.entries(GEAR).filter(([gid,g])=>g.ws===id&&!g.uniq&&(!g.mod||(st.eq||{})[g.mod])&&(!g.loot||(prof.plans||{})[gid]));if(rc.length)h+='<div class="gph" style="margin-top:12px">Fabrications ('+rc.length+')</div><div class="sub" style="font-size:12px">Chaque objet fabriqué reçoit des bonus tirés au hasard : sa rareté (couleur du cadre) dépend de leur force.</div>'+(craftMsg&&GEAR[craftMsg]&&GEAR[craftMsg].ws===id?'<div class="wsrow rec" style="border-left:3px solid '+gRar(craftMsg)[1]+'"><span class="gpic sm" style="box-shadow:inset 0 0 0 1.5px '+gRar(craftMsg)[1]+'">'+itemSVG(craftMsg,null,22)+'</span><div><b>Fabriqué : '+GEAR[craftMsg].n+'</b> <span class="sub" style="color:'+gRar(craftMsg)[1]+'">· '+gRar(craftMsg)[0]+'</span><div class="sub">'+(qTxt(craftMsg)||'Aucun bonus.')+'</div></div></div>':'')+grouped(rc,([gid])=>gCat(gid),([gid,g])=>'<div class="wsrow rec"><span class="gpic sm">'+itemSVG(gid,null,22)+'</span><div><b>'+g.n+'</b><div class="sub">'+g.d+' '+costHTML(g.cost)+'</div></div><button class="small" data-craft="'+gid+'"'+(afford(g.cost)?'':' disabled')+'>Fabriquer</button></div>')}
+    if(st&&(st.state==='built'||st.lvl>1)){const rc=Object.entries(GEAR).filter(([gid,g])=>g.ws===id&&!g.uniq&&(!g.mod||(st.eq||{})[g.mod])&&(!g.loot||(prof.plans||{})[gid]));if(rc.length)h+='<div class="gph" style="margin-top:12px">Fabrications ('+rc.length+')'+(()=>{const k=rc.filter(([,g])=>afford(g.cost)).length;return k?' <span class="okc">'+k+' faisables</span>':''})()+'</div><div class="sub" style="font-size:12px">Chaque objet fabriqué reçoit des bonus tirés au hasard : sa rareté (couleur du cadre) dépend de leur force.</div>'+(craftMsg&&GEAR[craftMsg]&&GEAR[craftMsg].ws===id?'<div class="wsrow rec crafted" id="crafted" style="border-left:3px solid '+gRar(craftMsg)[1]+'"><span class="gpic sm" style="box-shadow:inset 0 0 0 1.5px '+gRar(craftMsg)[1]+'">'+itemSVG(craftMsg,null,22)+'</span><div><b>Fabriqué : '+GEAR[craftMsg].n+'</b> <span class="sub" style="color:'+gRar(craftMsg)[1]+'">· '+gRar(craftMsg)[0]+'</span><div class="sub">'+(qTxt(craftMsg)||'Aucun bonus.')+'</div></div></div>':'')+grouped(rc,([gid])=>gCat(gid),([gid,g])=>{const [rn,rcol]=gRar(gid),mx=QTIER[Math.min(QTIER.length-2,QTIER.indexOf(gRar(gid))+2)];return '<div class="wsrow rec rc2" style="border-left:3px solid '+rcol+'"><span class="gpic sm" style="box-shadow:inset 0 0 0 1.5px '+rcol+'">'+itemSVG(gid,null,22)+'</span><div><b>'+g.n+'</b> <span class="rq" style="color:'+rcol+'">'+rn+'</span>'+(mx&&mx[0]!==rn?'<span class="rq"> → </span><span class="rq" style="color:'+mx[1]+'">'+mx[0]+'</span>':'')+'<div class="sub">'+esc(gStat(gid))+'</div>'+costHTML(g.cost)+'</div><button class="small" data-craft="'+gid+'"'+(afford(g.cost)?'':' disabled')+'>Fabriquer</button></div>'},'scat',([,g])=>afford(g.cost))}
     return h};const resv='<details open><summary><b>Réserve d\'équipement ('+arm.reduce((a,[,v])=>a+v,0)+')</b>'+(Object.keys(prof.skins||{}).length?' · '+Object.keys(prof.skins).length+' peintures':'')+'</summary><div class="sub">'+(arm.length?'Équipez ces objets sur les fiches des recrues, ou démontez-les pour des composants. Un objet trouvé peut être étudié au laboratoire pour obtenir son plan.':'Vide.')+'</div>'+arm.map(([g,v])=>{const G=GEAR[g],known=!G.loot||(prof.plans||{})[baseK(g)],lab=prof.ws.labo&&prof.ws.labo.state==='built';
       return '<div class="wsrow rec" style="border-left:3px solid '+gRar(g)[1]+'"><span class="gpic sm" style="--rc:'+gRar(g)[1]+';box-shadow:inset 0 0 0 1.5px '+gRar(g)[1]+'">'+itemSVG(g,null,22)+'</span><div><b>'+G.n+' ×'+v+'</b> <span class="sub" style="color:'+gRar(g)[1]+'">· '+gRar(g)[0]+'</span><div class="sub">'+G.d+' Démontage : '+costTxt(salv(g))+'.'+(G.loot?(known?' Plan connu.':' Plan inconnu.'):'')+'</div></div><div class="row" style="flex-wrap:nowrap"><button class="small" data-salv="'+g+'">Démonter</button>'+(((prof.ws.marche||{}).eq||{}).receleur?'<button class="small" data-sell="'+g+'">Vendre '+sellP(g)+' ⛁</button>':'')+(G.loot&&!known&&!G.uniq?'<button class="small" data-study="'+g+'"'+(lab?'':' disabled title="Construisez le laboratoire"')+'>Étudier</button>':'')+'</div></div>'}).join('')+'</details>';
   {const hd=$('mhold');hd.appendChild($('mlist'));hd.appendChild($('mbar'))}
@@ -2608,7 +2623,7 @@ $('ws').onclick=e=>{const z=e.target.closest('[data-zone]');if(z){const zz=z.dat
   if(b.dataset.build){const w=WS[b.dataset.build];if(!afford(w.cost))return;pay(w.cost);prof.ws[b.dataset.build]={state:'build',ready:prof.missions+1}}
   if(b.dataset.up){const st=prof.ws[b.dataset.up],c=WS[b.dataset.up].up[(st.lvl||1)+1];if(!afford(c))return;pay(c);st.lvl=(st.lvl||1)+1;st.state='build';st.ready=prof.missions+1}
   if(b.dataset.eq){const [w,e]=b.dataset.eq.split(':'),st=prof.ws[w],c=WS[w].eq[e].cost;if(!afford(c))return;pay(c);st.eq=st.eq||{};st.eq[e]=1}
-  if(b.dataset.craft){const g=GEAR[b.dataset.craft];if(!afford(g.cost))return;pay(g.cost);const nk=craftQ(b.dataset.craft);prof.armory[nk]=(prof.armory[nk]||0)+1;craftMsg=nk}
+  if(b.dataset.craft){const g=GEAR[b.dataset.craft];if(!afford(g.cost))return;pay(g.cost);const nk=craftQ(b.dataset.craft);prof.armory[nk]=(prof.armory[nk]||0)+1;craftMsg=nk;setTimeout(()=>{const c=$('crafted');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},60);toast('✓ Fabriqué : '+GEAR[nk].n,gRar(nk))}
   save();renderBase()};
 $('gpk').onclick=e=>{if(e.target===$('gpk')||e.target.id==='gpx'){$('gpk').classList.remove('on');gpS=null;return}
   if(gpS&&e.target.closest('[data-gback]')){gpS.sl='wpn';gpS.tab='obj';renderGP();return}
@@ -2736,7 +2751,7 @@ function reach(u,max){
       if(tile(nx,ny)!=='.'||Math.abs(ht(nx,ny)-ht(x,y))>1)continue;const et=edgeAt(x,y,nx,ny);if(eBlock(et))continue;
       const nd=d+1+(eLow(et)?1:0);if(nd>max)continue;const old=m.get(k);if(old&&old.d<=nd)continue;
       /* on traverse un allié (debout ou à terre) sans pouvoir s'arrêter sur sa case ; un ennemi bloque */
-      const o=unitAt(nx,ny);if(o&&o.side!==u.side)continue;m.set(k,{d:nd,prev:y*W+x,occ:!!o,vt:eLow(et)?et:0});(B[nd]=B[nd]||[]).push([nx,ny]);}}}
+      const o=unitAt(nx,ny);/* un Rouilleur caché ne trahit pas sa présence : la case paraît libre, le Passeur s'arrêtera devant */const hid=o&&o.side==='e'&&u.side==='p'&&!seenE(o);if(o&&o.side!==u.side&&!hid)continue;m.set(k,{d:nd,prev:y*W+x,occ:!!o&&!hid,vt:eLow(et)?et:0});(B[nd]=B[nd]||[]).push([nx,ny]);}}}
   const res=new Map();for(const [k,v] of m)if(!v.occ)res.set(k,v);res.all=m;return res;
 }
 function pathTo(m,k){const A=m.all||m,p=[];while(k>=0&&A.get(k).prev>=0){p.unshift(k);k=A.get(k).prev}return p}
@@ -2837,7 +2852,13 @@ function noShotWhy(a,t){const d=Math.hypot(t.x-a.x,t.y-a.y),dh=ht(a.x,a.y)-ht(t.
 const eVR=e=>VR+(e.cls==='guetteur'?2:0);
 /* point où le laser du Guetteur bute (coordonnées en cases) : on avance le long du rayon œil → buste de la cible */
 function laserCut(e,t){const x0=e.x+.5,y0=e.y+.5,z0=ht(e.x,e.y)+EYE,x1=t.x+.5,y1=t.y+.5,z1=ht(t.x,t.y)+.8,L=Math.hypot(x1-x0,y1-y0),n=Math.max(2,Math.ceil(L*12));
-  for(let i=1;i<n;i++){const f=i/n,x=x0+(x1-x0)*f,y=y0+(y1-y0)*f,cx2=Math.floor(x),cy2=Math.floor(y);if((cx2===e.x&&cy2===e.y)||(cx2===t.x&&cy2===t.y))continue;if(losTop(cx2,cy2)>z0+(z1-z0)*f)return [x,y]}return [x1,y1]}
+  let pcx=e.x,pcy=e.y;
+  for(let i=1;i<n;i++){const f=i/n,x=x0+(x1-x0)*f,y=y0+(y1-y0)*f,cx2=Math.floor(x),cy2=Math.floor(y),z=z0+(z1-z0)*f;
+    /* murs fins : le rayon s'arrête sur le bord de case franchi s'il passe sous le haut du mur (fenêtre : seulement dans l'allège ou le linteau) */
+    if(cx2!==pcx||cy2!==pcy){const hk=(a,b,c2,d)=>{const k=eIdx(a,b,c2,d);return k>=0&&eHit(k,z,0)};
+      const blk=cx2!==pcx&&cy2!==pcy?((hk(pcx,pcy,cx2,pcy)||hk(cx2,pcy,cx2,cy2))&&(hk(pcx,pcy,pcx,cy2)||hk(pcx,cy2,cx2,cy2))):hk(pcx,pcy,cx2,cy2);
+      if(blk)return [x-(x1-x0)/n*.5,y-(y1-y0)/n*.5];pcx=cx2;pcy=cy2}
+    if((cx2===e.x&&cy2===e.y)||(cx2===t.x&&cy2===t.y))continue;if(losTop(cx2,cy2)>z)return [x,y]}return [x1,y1]}
 function eSees(e,p){return e.hp>0&&Math.hypot(p.x-e.x,p.y-e.y)<=eVR(e)+.5&&los(e.x,e.y,p.x,p.y)}
 /* corps à corps : case voisine, marche d'au plus 1 niveau, et pas en travers d'un coin de mur */
 function meleeOk(a,b){const dx=b.x-a.x,dy=b.y-a.y;if(Math.max(Math.abs(dx),Math.abs(dy))!==1)return false;if(Math.abs(ht(a.x,a.y)-ht(b.x,b.y))>1)return false;
@@ -2974,6 +2995,7 @@ async function shoot(a,t,o={}){
 }
 async function moveUnit(u,path){
   for(const k of path){
+    if(u.side==='p'){const o=unitAt(k%W,(k/W)|0);if(o&&o.side==='e'){o.revealT=Math.max(o.revealT||0,turn);updFog();ui();text(k%W,(k/W)|0,'Rouilleur caché ! '+u.name+' s\'arrête','#ff8a6b');await sleep(600);break}}
     {const ox=u.x,oy=u.y,i=eIdx(ox,oy,k%W,(k/W)|0);if(i>=0&&ET[i]===4){const o=EST.get(i)||{};if(!o.br){EST.set(i,{...o,br:1});GL=null;if(seenE(u)||u.side==='p')text(k%W,(k/W)|0,'Verre brisé !','#bfe8ff')}}}
     u.x=k%W;u.y=(k/W)|0;ui();if(seenE(u)){centerOn(u);await sleep(120)}
     if(u.side==='p'&&MAP.evac&&!over&&u.x===MAP.evac.x&&u.y===MAP.evac.y&&u.hp>0){text(u.x,u.y,'Extraction !','#5fd08a');await sleep(500);ui();finish(true);return}
@@ -2995,6 +3017,8 @@ async function moveUnit(u,path){
     if(u.hp<=0||over)return;
   }
 }
+/* message bref visible partout (phare compris) */
+function toast(t,q){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';document.body.appendChild(d)}d.innerHTML=esc(t)+(q?' <b style="color:'+q[1]+'">'+q[0]+'</b>':'');d.className='on';clearTimeout(d._t);d._t=setTimeout(()=>d.className='',2200)}
 function banner(t){const b=$('banner');b.textContent=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),900)}
 function dropBody(u){const c=[...u.bag,...Object.values(u.gear||{}).filter(Boolean)];u.bag=[];u.gear={};items.push({k:u.y*W+u.x,type:'body',loot:true,content:c,ammo:Math.max(1,u.ammo||0),who:u.name})}
 /* objectif rempli : la mission ne se termine qu'une fois un Passeur sur le point d'extraction, qui apparaît maintenant */
@@ -4047,7 +4071,7 @@ $('fbgo').onclick=async()=>{const t=$('fbt').value.trim();if(!t){$('fbmsg').text
       const r=await fetch(RP+'/issues',{method:'POST',headers:H,body:JSON.stringify({title,body,labels:['retour']})});
       if(r.status===401||r.status===403){localStorage.removeItem('brisants.ghtok');$('fbtokw').style.display='block';throw{code:'clé refusée ('+r.status+'), recolle-la'}}
       if(!r.ok)throw{code:'GitHub '+r.status};
-      $('fbt').value='';fbPhoto=null;$('fbphv').innerHTML='';$('fbx').classList.remove('on');$('fbgo').disabled=false;banner('Commentaire envoyé')}
+      $('fbt').value='';fbPhoto=null;$('fbphv').innerHTML='';$('fbx').classList.remove('on');$('fbgo').disabled=false;toast('Commentaire envoyé')}
     catch(e){$('fbgo').disabled=false;$('fbmsg').textContent='Pas envoyé ('+(e&&e.code||'réseau')+'). Votre texte est gardé.'}
     return}
   const c=await CMT;if(!c){$('fbmsg').textContent='Les commentaires ne sont pas disponibles ici. Votre texte est gardé.';return}
@@ -4057,10 +4081,10 @@ $('fbgo').onclick=async()=>{const t=$('fbt').value.trim();if(!t){$('fbmsg').text
     if(fbPhoto){try{const a=await AST;if(a){$('fbmsg').textContent='Envoi de la photo…';const u2=await a.upload(fbPhoto);shot+=' [Photo : '+u2.url+' · id '+u2.id+']'}}catch(e){shot+=' [photo impossible]'}}
     const text='['+fbContext()+'] '+t+shot;let ok=false;
     const av=await c.canSendToClaude();if(av!=='available')throw{code:av==='no_session'?'Claude indisponible pour l\'instant':'envoi à Claude impossible ici'};await c.sendToClaude({anchor,text});ok=true;
-    $('fbt').value='';$('fbx').classList.remove('on');banner('Commentaire envoyé')}
+    $('fbt').value='';$('fbx').classList.remove('on');toast('Commentaire envoyé')}
   catch(e){$('fbgo').disabled=false;$('fbmsg').textContent=e&&e.code==='consent_required'?'Autorisez la page à commenter pour vous, puis renvoyez. Votre texte est gardé.':'Pas envoyé ('+(e&&e.code||'erreur')+'). Votre texte est gardé.'}};
 /* ---------- Version installable (GitHub Pages) : plein écran, icône, avis de mise à jour ---------- */
-const BUILD='v30.8';
+const BUILD='v30.9';
 (function(){const GH=/github\.io$/.test(location.hostname);if(!GH)return;document.documentElement.classList.add('gh');
   const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
   const ap=document.createElement('link');ap.rel='apple-touch-icon';ap.href='icon-192.png';document.head.appendChild(ap);
