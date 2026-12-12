@@ -152,6 +152,7 @@ input{flex:1;font:16px Barlow,sans-serif;min-height:48px;border-radius:12px;bord
 #res div{padding:6px 0;border-bottom:1px solid #2d5f68}
 .lvup{color:var(--gold);font-weight:600}
 .board .zoom{display:none!important}/* zoom au pincement/molette seulement */
+#base>header{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -2px;padding-top:calc(4px + env(safe-area-inset-top));box-shadow:0 6px 10px -6px #0009}
 #upd{position:fixed;left:8px;right:8px;top:calc(22px + env(safe-area-inset-top));box-sizing:border-box;max-width:calc(100vw - 16px);z-index:9999;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#1f3a40;border:1px solid #e7b43c;border-radius:12px;padding:10px 12px;color:#f1ead8;font:600 14px Barlow,sans-serif;box-shadow:0 6px 20px #0008}
 #upd>span{flex:1 1 auto;min-width:0;line-height:1.25}#upd small{display:block;font:500 12px Barlow,sans-serif;opacity:.85;margin-top:2px;overflow-wrap:anywhere}#upd button{flex:none;white-space:nowrap;background:#e7b43c;color:#1b1408;border:0;border-radius:8px;padding:8px 14px;font:700 14px Barlow,sans-serif;min-height:0}
 #bld{position:fixed;right:6px;top:calc(2px + env(safe-area-inset-top));font:700 10px Barlow,sans-serif;color:#cfe3e6;background:#0f2a30b0;border-radius:6px;padding:1px 5px;opacity:.75;pointer-events:none;z-index:9998}
@@ -216,7 +217,7 @@ input{flex:1;font:16px Barlow,sans-serif;min-height:48px;border-radius:12px;bord
       <li><b>Munitions</b> : emplacement Balles. Perforantes, expansives (saignement), incendiaires, choc, traçantes, mitraille, pointes creuses, sel (corrosion). Fabriquées à la Poudrière.</li>
       <li><b>Peintures</b> : 100 skins (20 coloris × 5 motifs : uni, rayures, camouflage, écailles, gravures ★) trouvés en fouille. Applicables à n'importe quel objet porté depuis son emplacement.</li>
       <li><b>Tir</b> : le fusil coûte 1 action, autant de tirs que les actions et les munitions le permettent, sans malus. Novice dans une arme : +1 action et −10 %. Le détail du calcul s'affiche sous la cible (couverture, hauteur, distance au-delà de la portée idéale, maîtrise).</li>
-      <li><b>Maîtrise</b> : chaque tir fait progresser la maîtrise de l'arme (Novice, Formé dès 5, Expert dès 15 : +5 %). Les cordes (escalade, saut, tyrolienne) coûtent 2 actions en Novice, 1 dès 3 utilisations.</li>
+      <li><b>Maîtrise</b> : chaque tir fait progresser la maîtrise de l'arme (Novice, Formé dès 5, Expert dès 15 : +5 %). Les cordes (escalade, pose de tyrolienne) coûtent 2 actions en Novice, 1 dès 3 utilisations ; emprunter une tyrolienne déjà posée coûte toujours 1 action.</li>
       <li><b>À terre</b> : à 0 PV, un équipier tombe à terre pour 2 tours (3 si un équipier a Stimulant). Un équipier adjacent avec Trousse ou un kit de soin peut le <b>Relever</b> (bouton Capacité, 1 action, 1 soin). Les Rouilleurs peuvent l'achever. Sans aide à temps, ou en cas de repli, il meurt pour de bon : il disparaît avec son équipement, et une nouvelle recrue le remplace.</li>
       <li><b>Sac à dos</b> : chacun porte ce qu'il fouille (6 places, la ferraille en prend 2). <b>Échanger</b> (1 action) avec un équipier adjacent, y compris à terre pour lui prendre son équipement. Le sac d'un mort reste au sol et peut être fouillé.</li>
       <li><b>Phare</b> : construisez des ateliers avec les composants, fabriquez de l'équipement et équipez-le sur les fiches des recrues.</li>
@@ -1241,12 +1242,13 @@ const compUse=k=>{const o=[];for(const [id,w] of Object.entries(WS)){if(w.cost&&
  for(const id in WS)for(const [e,c] of Object.entries(EC))if(WS[id].eq&&WS[id].eq[e])WS[id].eq[e].cost=c;
  if(WS.infirmerie&&WS.infirmerie.up)WS.infirmerie.up=[null,null,{tissu:3,bois:3,clous:2},{acier:2,verre:2,circuit:1}]}
 for(const [k,,t] of NCOMP)MRKT.base.push([k,[3,2,1][t],[4,7,15][t]]);
+WS.reserve={n:'Entrepôt',d:'Réserve creusée dans la roche, étagères et râteliers. Agrandit tous les casiers du coffre du phare (+16 composants, +7 armes, +4 munitions, +7 équipements).',cost:{bois:3,clous:2,ferraille:1}};
 WS.stockage={n:'Magasin',d:'Grand hangar de stockage en bois et tôle, avec palan. Agrandit le coffre du phare : chaque niveau ajoute des cases à tous les casiers, chaque module agrandit un casier.',cost:{bois:4,clous:3,ferraille:2},
   up:[null,null,{bois:5,clous:4,acier:1},{acier:3,bois:4,engrenage:1,corde:2}],
   eq:{etageres:{n:'Étagères à composants',d:'+12 cases au casier Composants',cost:{bois:3,clous:2},st:['comp',12]},ratelier:{n:'Râtelier mural',d:'+6 cases au Râtelier d\'armes',cost:{bois:2,acier:1,clous:1},st:['wpn',6]},
    soute:{n:'Soute à munitions',d:'+6 cases au casier Munitions et grenades (Magasin niveau 2)',cost:{acier:1,plomb:1,bois:2},lvl:2,st:['mun',6]},armoires:{n:'Armoires d\'équipement',d:'+8 cases au casier Équipement (Magasin niveau 2)',cost:{bois:3,cuir:1,clous:1},lvl:2,st:['gear',8]},
    atelierp:{n:'Atelier de peinture',d:'Le peintre clandestin du marché noir propose 2 peintures de plus à chaque étal (Magasin niveau 3)',cost:{bois:2,huile:1,verre:1},lvl:3},palan:{n:'Palan et chariot',d:'+4 cases à tous les casiers (Magasin niveau 3)',cost:{corde:3,engrenage:2,acier:1},lvl:3,st:['all',4]}}};
-const stashCap=(c,base)=>{const st=prof&&prof.ws&&prof.ws.stockage;if(!st||(st.state!=='built'&&!(st.lvl>1)))return base;const L=st.state==='built'?(st.lvl||1):(st.lvl||1)-1;let b=L*({comp:6,wpn:2,mun:2,gear:3,skin:2}[c]||0);for(const [e,x] of Object.entries(WS.stockage.eq))if((st.eq||{})[e]&&x.st&&(x.st[0]===c||x.st[0]==='all'))b+=x.st[1];return base+b};
+const stashCap=(c,base)=>{if(prof&&prof.ws&&prof.ws.reserve&&prof.ws.reserve.state==='built')base+=RESV[c]||0;const st=prof&&prof.ws&&prof.ws.stockage;if(!st||(st.state!=='built'&&!(st.lvl>1)))return base;const L=st.state==='built'?(st.lvl||1):(st.lvl||1)-1;let b=L*({comp:6,wpn:2,mun:2,gear:3,skin:2}[c]||0);for(const [e,x] of Object.entries(WS.stockage.eq))if((st.eq||{})[e]&&x.st&&(x.st[0]===c||x.st[0]==='all'))b+=x.st[1];return base+b};
 const SLOTN={wpn:'Arme',mun:'Balles',gren:'Grenade',arme:'Modules',mo_opt:'Optique',mo_can:'Bouche',mo_cro:'Crosse',mo_poi:'Poignée',mo_cha:'Chargeur',tete:'Tête',torse:'Torse',mains:'Mains',jambes:'Pantalon',sac:'Sac à dos'};
 const OLDSL={prot:1,util:1,mod:1},hasG=(u,g)=>!!(u&&u.gear&&Object.values(u.gear).includes(g)),bagCap=u=>BAGCAP+(hasG(u,'sacmarin')?3:0)+(u&&u.gear?gsum(Object.values(u.gear).filter(Boolean),'bag'):0)+2*nbv(u,'loot')+(has(u,'barda')?3:0)+av(u,'loot')+px(u,'bag');
 const DOLL={wpn:[0,0],mun:[0,0],gren:[0,0],arme:[0,0],tete:[56,2],torse:[56,62],mains:[4,92],jambes:[56,122],sac:[108,62]};
@@ -1755,7 +1757,7 @@ const recruit=(f,l)=>({first:f,last:l,seed:Math.floor(Math.random()*1e6),xp:0,lv
 function genRoster(){const f=[...FIRST].sort(()=>Math.random()-.5),l=[...LAST].sort(()=>Math.random()-.5);
   return Object.fromEntries('ABCD'.split('').map((k,i)=>[k,recruit(f[i],l[i])]))}
 function newRecruit(){const used=Object.values(prof.roster).map(r=>r.first);const f=FIRST.filter(n=>!used.includes(n)),pk=a=>a[Math.floor(Math.random()*a.length)];return recruit(pk(f.length?f:FIRST),pk(LAST))}
-function fixRoster(p){p.armory=p.armory||{};p.ws=p.ws||{};if(p.ws.cordage){if(p.ws.cordage.state==='built'){p.ws.forge=p.ws.forge||{state:'built'};p.ws.forge.eq=p.ws.forge.eq||{};p.ws.forge.eq.cordage=1}delete p.ws.cordage}const g=genRoster();for(const k in p.roster){const r=p.roster[k];if(!r.first){r.first=g[k].first;r.last=g[k].last;r.seed=g[k].seed}r.stats=r.stats||{};r.recent=r.recent||[];r.nick=r.nick||'';if(!r.nickAuto){r.nickAuto=1;autoNick(r)}r.mast=r.mast||{fusil:5,cordes:0};r.gear=r.gear||{};for(const o in OLDSL){const g=r.gear[o];if(g){delete r.gear[o];if(GEAR[g]){const ns=GEAR[g].slot;if(r.gear[ns])p.armory[g]=(p.armory[g]||0)+1;else r.gear[ns]=g}}}if(r.gear.arme){const g=r.gear.arme;delete r.gear.arme;const sl=GEAR[g]?gSlot(g):null;if(sl&&sl.startsWith('mo_')&&!r.gear[sl])r.gear[sl]=g;else p.armory[g]=(p.armory[g]||0)+1}{const pv=prof;prof=p;fixMods(r);prof=pv}r.wnd=r.wnd||0;delete r.rest;delete r.weapon}p.stock=p.stock||{};p.ws=p.ws||{};p.armory=p.armory||{};p.memorial=p.memorial||[];if(!p.skins){p.skins={};for(let i=0;i<6;i++)p.skins[rndSkin()]=1}if(!p.gift50){p.gift50=1;for(const g of ['w_pistolet0','w_pompe0','m_perf','m_exp'])p.armory[g]=(p.armory[g]||0)+1}if(p.ease===undefined){const d=p.memorial.filter(x=>x.mission===p.missions).length;p.ease=d>=2?2:d?1:0}}
+function fixRoster(p){p.armory=p.armory||{};p.ws=p.ws||{};if(p.resv===undefined){if(p.missions>0&&!p.ws.reserve)p.ws.reserve={state:'built'};p.resv=1}if(p.ws.cordage){if(p.ws.cordage.state==='built'){p.ws.forge=p.ws.forge||{state:'built'};p.ws.forge.eq=p.ws.forge.eq||{};p.ws.forge.eq.cordage=1}delete p.ws.cordage}const g=genRoster();for(const k in p.roster){const r=p.roster[k];if(!r.first){r.first=g[k].first;r.last=g[k].last;r.seed=g[k].seed}r.stats=r.stats||{};r.recent=r.recent||[];r.nick=r.nick||'';if(!r.nickAuto){r.nickAuto=1;autoNick(r)}r.mast=r.mast||{fusil:5,cordes:0};r.gear=r.gear||{};for(const o in OLDSL){const g=r.gear[o];if(g){delete r.gear[o];if(GEAR[g]){const ns=GEAR[g].slot;if(r.gear[ns])p.armory[g]=(p.armory[g]||0)+1;else r.gear[ns]=g}}}if(r.gear.arme){const g=r.gear.arme;delete r.gear.arme;const sl=GEAR[g]?gSlot(g):null;if(sl&&sl.startsWith('mo_')&&!r.gear[sl])r.gear[sl]=g;else p.armory[g]=(p.armory[g]||0)+1}{const pv=prof;prof=p;fixMods(r);prof=pv}r.wnd=r.wnd||0;delete r.rest;delete r.weapon}p.stock=p.stock||{};p.ws=p.ws||{};p.armory=p.armory||{};p.memorial=p.memorial||[];if(!p.skins){p.skins={};for(let i=0;i<6;i++)p.skins[rndSkin()]=1}if(!p.gift50){p.gift50=1;for(const g of ['w_pistolet0','w_pompe0','m_perf','m_exp'])p.armory[g]=(p.armory[g]||0)+1}if(p.ease===undefined){const d=p.memorial.filter(x=>x.mission===p.missions).length;p.ease=d>=2?2:d?1:0}}
 const fullName=r=>r.first+(r.nick?' « '+r.nick+' » ':' ')+r.last;
 const PN={};for(const p of PERKL)PN[p[0]]=p;
 const LV=[0,0,10,26,46,72,104,142,186];for(let l=9;l<=99;l++)LV[l]=LV[l-1]+(LV[l-1]-LV[l-2])+6;const MAXLV=99;/* plus de plafond de niveau en pratique */
@@ -1992,7 +1994,12 @@ function drawObj(p,c){const P=PROPS[p.id],pal=P.pal,col=pal[p.v%pal.length],X=p.
   else if(P.st==='pile'){for(let yy=0;yy<p.h;yy++)for(let xx=0;xx<p.w;xx++){const x=X+xx*c,y=Y+yy*c,S=c;
       if(d==='logs'){for(let i=0;i<5;i++)circ(x+S*(.25+.25*(i%3)),y+S*(.35+.3*(i>2?1:0)),S*.13,i%2?col:pal[(p.v+1)%pal.length])}
       else if(d==='hay'){box(x+S*.12,y+S*.2,S*.76,S*.6,col,'#00000040');ctx.strokeStyle='#00000030';for(let i=1;i<6;i++){ctx.beginPath();ctx.moveTo(x+S*.12,y+S*(.2+i*.1));ctx.lineTo(x+S*.88,y+S*(.2+i*.1));ctx.stroke()}}
-      else if(d==='nets'){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x+S/2,y+S/2,S*.42,S*.32,.3,0,7);ctx.fill();ctx.strokeStyle='#ffffff40';ctx.lineWidth=1;for(let i=-3;i<=3;i++){ctx.beginPath();ctx.moveTo(x+S*(.5+i*.1)-S*.2,y+S*.2);ctx.lineTo(x+S*(.5+i*.1)+S*.2,y+S*.8);ctx.stroke()}circ(x+S*.8,y+S*.3,S*.06,'#e0553a')}
+      else if(d==='nets'){/* tas de filets : maille en losanges, ralingue de lièges et flotteurs */const cx=x+S/2,cy=y+S/2,rx=S*.42,ry=S*.32,a=.3;
+        ctx.save();ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,a,0,7);ctx.fill();ctx.clip();ctx.strokeStyle='#e8e2c8a0';ctx.lineWidth=Math.max(1,S*.018);const st=S*.09;ctx.beginPath();for(let k=-12;k<=12;k++){ctx.moveTo(x+k*st,y);ctx.lineTo(x+k*st+S,y+S);ctx.moveTo(x+k*st+S,y);ctx.lineTo(x+k*st,y+S)}ctx.stroke();
+        ctx.strokeStyle='#00000040';ctx.lineWidth=S*.05;ctx.beginPath();ctx.ellipse(cx-S*.06,cy-S*.05,rx*.55,ry*.45,a,0,7);ctx.stroke();ctx.restore();
+        ctx.strokeStyle='#d8c08a';ctx.lineWidth=Math.max(1.2,S*.03);ctx.beginPath();ctx.ellipse(cx,cy,rx*.96,ry*.96,a,.4,3.1);ctx.stroke();
+        for(let k=0;k<6;k++){const t=.5+k*.48,fx=cx+Math.cos(t)*rx*.96*Math.cos(a)-Math.sin(t)*ry*.96*Math.sin(a),fy=cy+Math.cos(t)*rx*.96*Math.sin(a)+Math.sin(t)*ry*.96*Math.cos(a);
+          if(k%2){ctx.fillStyle='#c9a15b';ctx.beginPath();ctx.ellipse(fx,fy,S*.05,S*.03,t,0,7);ctx.fill();ctx.strokeStyle='#5a3d2a';ctx.lineWidth=1;ctx.stroke()}else{circ(fx,fy,S*.055,k===2?'#f0c33c':'#e0553a');ctx.strokeStyle='#2a1a10';ctx.lineWidth=1;ctx.beginPath();ctx.arc(fx,fy,S*.055,0,7);ctx.stroke();circ(fx-S*.015,fy-S*.015,S*.015,'#ffffffb0')}}}
       else if(d==='bricks'){for(let i=0;i<6;i++)box(x+S*(.15+.25*(i%3)),y+S*(.3+.22*(i/3|0)),S*.22,S*.18,col,'#00000040')}
       else if(d==='crates2'){for(let i=0;i<4;i++)box(x+S*(.14+.38*(i%2)),y+S*(.14+.38*(i/2|0)),S*.34,S*.34,pal[(p.v+i)%pal.length],'#00000050')}
       else if(d==='bikes'){ctx.strokeStyle=col;ctx.lineWidth=2;for(const [a,b] of [[.3,.4],[.6,.4],[.4,.7],[.7,.65]]){ctx.beginPath();ctx.arc(x+S*a,y+S*b,S*.13,0,7);ctx.stroke()}}
@@ -2042,7 +2049,22 @@ function drawRoof(p,c){const X=p.x*c,Y=p.y*c,Wd=p.w*c,Hd=p.h*c,o=c*.18,hz=p.w>=p
   if(seen.length){const S=new Set(seen.map(([x,y])=>y*W+x));ctx.save();ctx.strokeStyle='#1c120c';ctx.lineWidth=Math.max(2,c*.07);ctx.beginPath();
     for(const [x,y] of seen){const e=[[0,-1,x*c,y*c,x*c+c,y*c],[0,1,x*c,y*c+c,x*c+c,y*c+c],[-1,0,x*c,y*c,x*c,y*c+c],[1,0,x*c+c,y*c,x*c+c,y*c+c]];
       for(const [dx,dy,ax,ay,bx,by] of e){const nx=x+dx,ny=y+dy;if(S.has(ny*W+nx))continue;if(nx<p.x||nx>=p.x+p.w||ny<p.y||ny>=p.y+p.h)continue;ctx.moveTo(ax,ay);ctx.lineTo(bx,by)}}
-    ctx.stroke();ctx.restore()}}
+    ctx.stroke();ctx.restore()}
+  drawRoofOpenings(p,c,o)}
+/* entrées visibles par-dessus le toit : porte = seuil + battant + marche dehors ; fenêtre = vitre sur le bord du toit */
+function drawRoofOpenings(p,c,o){const L=[];
+  for(let x=p.x;x<p.x+p.w;x++){L.push([x,p.y,x,p.y-1,0,-1]);L.push([x,p.y+p.h-1,x,p.y+p.h,0,1])}
+  for(let y=p.y;y<p.y+p.h;y++){L.push([p.x,y,p.x-1,y,-1,0]);L.push([p.x+p.w-1,y,p.x+p.w,y,1,0])}
+  ctx.save();for(const [ix,iy,ox,oy,dx,dy] of L){const t=edgeAt(ix,iy,ox,oy);if(t!==5&&t!==4)continue;
+    const mx=(ix+.5+dx*.5)*c,my=(iy+.5+dy*.5)*c,hz=dy!==0,ww=c*(t===5?.62:.5);
+    if(t===5){/* marche de pierre dehors */ctx.fillStyle='#b9b2a2';ctx.strokeStyle='#120e0a';ctx.lineWidth=Math.max(1,c*.03);
+      const sx=hz?mx-ww*.6:mx+dx*(o+c*.02),sy=hz?my+dy*(o+c*.02):my-ww*.6,sw=hz?ww*1.2:c*.16*dx,sh=hz?c*.16*dy:ww*1.2;ctx.fillRect(Math.min(sx,sx+sw),Math.min(sy,sy+sh),Math.abs(sw),Math.abs(sh));ctx.strokeRect(Math.min(sx,sx+sw),Math.min(sy,sy+sh),Math.abs(sw),Math.abs(sh));
+      /* embrasure sombre à travers l'avancée du toit + battant entrouvert */
+      const ex=hz?mx-ww/2:Math.min(mx,mx+dx*o),ey=hz?Math.min(my,my+dy*o):my-ww/2,ew=hz?ww:o,eh=hz?o:ww;ctx.fillStyle='#1a120c';ctx.fillRect(ex,ey,ew,eh);
+      ctx.fillStyle='#a06a3a';const lw=c*.07;hz?ctx.fillRect(mx-ww/2,dy>0?my+o-lw:my-o,ww*.55,lw):ctx.fillRect(dx>0?mx+o-lw:mx-o,my-ww/2,lw,ww*.55);
+      ctx.strokeStyle='#e7b43c';ctx.lineWidth=Math.max(1.5,c*.04);ctx.strokeRect(ex,ey,ew,eh);/* chevron doré vers l'intérieur : « entrée » */const cx=mx-dx*c*.32,cy=my-dy*c*.32,k=c*.14,ax=-dx,ay=-dy,px=-ay,py=ax;ctx.beginPath();ctx.moveTo(cx+ax*k,cy+ay*k);ctx.lineTo(cx-ax*k*.6+px*k,cy-ay*k*.6+py*k);ctx.lineTo(cx-ax*k*.6-px*k,cy-ay*k*.6-py*k);ctx.closePath();ctx.fillStyle='#e7b43c';ctx.fill();ctx.strokeStyle='#120e0a';ctx.lineWidth=Math.max(1,c*.025);ctx.stroke()}
+    else{ctx.fillStyle='#9fd6e6';ctx.strokeStyle='#120e0a';ctx.lineWidth=Math.max(1,c*.025);const ex=hz?mx-ww/2:Math.min(mx,mx+dx*o),ey=hz?Math.min(my,my+dy*o):my-ww/2,ew=hz?ww:o,eh=hz?o:ww;ctx.fillRect(ex,ey,ew,eh);ctx.strokeRect(ex,ey,ew,eh)}}
+  ctx.restore()}
 function drawBat(p,c){const B=p.b,X=p.x*c,Y=p.y*c,Wd=p.w*c,Hd=p.h*c,wall=Array.isArray(B[2])?B[2][p.v%B[2].length]:B[2],trim=B[3];
   // sol intérieur (anciens bâtiments : murs sur les cases du pourtour ; nouveaux : murs fins sur les bords, sol partout)
   const o0=p.wl?1:0;for(let yy=o0;yy<p.h-o0;yy++)for(let xx=o0;xx<p.w-o0;xx++){const x=X+xx*c,y=Y+yy*c;ctx.fillStyle=B[4]==='plank'?((xx+yy)%2?'#8c6a48':'#957252'):B[4]==='tiles'?((xx+yy)%2?'#b8a88f':'#a8987f'):B[4]==='checker'?((xx+yy)%2?'#e8e2d4':'#3a3530'):((xx*3+yy)%4?'#9a9a92':'#a3a39b');ctx.fillRect(x,y,c,c);
@@ -2411,11 +2433,12 @@ $('newp').onsubmit=e=>{e.preventDefault();let n=1;while(profiles.some(p=>p.name=
 $('swap').onclick=()=>{renderHome();show('home')};
 
 /* ---------- Le Phare ---------- */
-let wsSel='cartes',stS=null,stCmp=null;
+let wsSel='quai',stS=null,stCmp=null;
 /* ---------- Coffre du phare : casiers à cases limitées ---------- */
 const CIC={ferraille:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><circle cx="12" cy="12" r="2.5" fill="#0008"/>',tissu:'<path d="M4 6h16v4c-3 0-3 3-8 3s-5-3-8-3z"/><path d="M4 13c3 0 4 3 8 3s5-3 8-3v5H4z" opacity=".7"/>',poudre:'<path d="M8 4h8l-1 3c3 2 4 5 4 8 0 4-3 6-7 6s-7-2-7-6c0-3 1-6 4-8z"/>',huile:'<path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z"/>',circuit:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke-width="1.6"/>'};
 const CCOL={ferraille:'#9aa7ad',tissu:'#c9a77a',poudre:'#d0702c',huile:'#6ab0c0',circuit:'#5fd08a'};for(const [k,,,c] of NCOMP){CCOL[k]=c;CIC[k]=CIC[k]||CIC.ferraille}
-const STASH=[['comp','Composants',30,20],['wpn','Râtelier d\'armes',12,1],['mun','Munitions et grenades',8,3],['gear','Équipement',12,1]];/* peintures : sans limite, plus de casier (elles se choisissent sur l'objet) */
+const STASH=[['comp','Composants',14,20],['wpn','Râtelier d\'armes',5,1],['mun','Munitions et grenades',4,3],['gear','Équipement',5,1]];/* petits casiers au départ ; l'Entrepôt les agrandit (RESV) */
+const RESV={comp:16,wpn:7,mun:4,gear:7};/* peintures : sans limite, plus de casier (elles se choisissent sur l'objet) */
 const stCat=g=>{const sl=(GEAR[g]||{}).slot;return sl==='wpn'?'wpn':sl==='mun'||sl==='gren'?'mun':'gear'};
 function stashTiles(){const T={comp:[],wpn:[],mun:[],gear:[],skin:[]};
   for(const k of Object.keys(COMPS)){let v=prof.stock[k]||0;while(v>0){const n=Math.min(20,v);T.comp.push({t:'comp',k,n,w:1});v-=n}}
@@ -2475,8 +2498,8 @@ function stashHTML(){const T=stashTiles();let used=0,tot=0;
 /* ---------- Carte du camp ---------- */
 const ZONES={phare:{n:'Le phare',x:300,y:46,ic:'phare',d:'Quartier général de l\'escouade : les fiches des recrues sont plus haut.',go:'roster',b:'Voir l\'escouade'},
  cartes:{n:'Salle des cartes',x:92,y:62,ic:'⌖',c:'#5b8fd6'},labo:{n:'Laboratoire',x:190,y:50,ic:'⚗',c:'#9a6ad6'},forge:{n:'Forge',x:236,y:128,ic:'⚒',c:'#d0702c'},
- infirmerie:{n:'Infirmerie',x:128,y:132,ic:'✚',c:'#d24a4a'},marche:{n:'Marché noir',x:64,y:190,ic:'⛁',c:'#c9a23a'},stockage:{n:'Magasin',x:156,y:180,ic:'▤',c:'#a07a4a'},reserve:{n:'Entrepôt',x:42,y:118,ic:'▣',c:'#7a8f6a',d:'Le coffre du phare : composants, armes, munitions, équipement et peintures, rangés par casier.',go:'stock',b:'Ouvrir le coffre'},
- memo:{n:'Mémorial',x:318,y:128,ic:'†',c:'#8b9aa0',d:'Ceux qui ne sont pas revenus.'},quai:{n:'Quai des missions',x:226,y:198,ic:'⚓',c:'#3aa7a0',d:'Les barques partent d\'ici.'}};
+ infirmerie:{n:'Infirmerie',x:128,y:132,ic:'✚',c:'#d24a4a'},marche:{n:'Marché noir',x:64,y:190,ic:'⛁',c:'#c9a23a'},stockage:{n:'Magasin',x:156,y:180,ic:'▤',c:'#a07a4a'},reserve:{n:'Entrepôt',x:42,y:118,ic:'▣',c:'#7a8f6a',d:'Le coffre du phare : composants, armes, munitions et équipement, rangés par casier. Petit au départ ; l\'Entrepôt l\'agrandit.',go:'stock',b:'Ouvrir le coffre'},
+ memo:{n:'Mémorial',x:318,y:128,ic:'†',c:'#8b9aa0',d:'Ceux qui ne sont pas revenus.'},quai:{n:'Quai des missions',x:226,y:198,ic:'⚓',c:'#3aa7a0',d:'Les barques partent d\'ici : choisissez la mission, l\'escouade, puis partez.'}};
 let caveC=null,caveScroll=0,cabRaf=0;
 /* la grotte s'affiche en entier : l'élévateur suit le défilement de la page */
 addEventListener('scroll',()=>{if(cabRaf)return;cabRaf=requestAnimationFrame(()=>{cabRaf=0;const cv=document.querySelector('.cavev');if(cv&&cv.offsetParent)cabFollow(cv)})},{passive:true});
@@ -2488,7 +2511,7 @@ let cabY=null;function cabFollow(cv,now){const c=cv.querySelector('.cab'),w=cv.q
 
 function campSVG(){const st=id=>prof.ws[id],nb=id=>{const w=WS[id],s=st(id);if(!s)return afford(w.cost);if(s.state!=='built')return false;return !!(w.up&&w.up[(s.lvl||1)+1]&&afford(w.up[(s.lvl||1)+1]))||Object.entries(w.eq||{}).some(([e,x])=>!(s.eq||{})[e]&&afford(x.cost)&&(s.lvl||1)>=(x.lvl||1))};
   /* image de la grotte : régénérée seulement quand un bâtiment ou un module change */
-  const rooms={reserve:{st:'built'}};for(const id of ['cartes','labo','forge','infirmerie','marche','stockage']){const s=st(id);rooms[id]={st:!s?'none':s.state==='built'?'built':'build',eq:Object.assign({},(s&&s.eq)||{})}}
+  const rooms={};for(const id of ['reserve','cartes','labo','forge','infirmerie','marche','stockage']){const s=st(id);rooms[id]={st:!s?'none':s.state==='built'?'built':'build',eq:Object.assign({},(s&&s.eq)||{})}}
   const key=JSON.stringify(rooms);
   if(!caveC||caveC.k!==key){const svg=CAVE.build({rooms}).replace(/<animate(Transform)?\b[^>]*\/>/g,'').replace(/<([a-zA-Z]+)((?:\s+[\w:-]+="[^"]*")+)\s*(\/?)>/g,(m,n,a,c)=>{const seen={};let o='';a.replace(/\s+([\w:-]+)="([^"]*)"/g,(x,k,v)=>{if(!seen[k]){seen[k]=1;o+=' '+k+'="'+v+'"'}});return '<'+n+o+(c?'/':'')+'>'});/* XML strict pour <img> : attributs en double retirés */if(caveC)URL.revokeObjectURL(caveC.u);caveC={k:key,u:URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}))}}
   /* textes des plaques */
@@ -2497,7 +2520,7 @@ function campSVG(){const st=id=>prof.ws[id],nb=id=>{const w=WS[id],s=st(id);if(!
     else if(!s)sub='salle vide · à construire';
     else if(s.state!=='built')sub='chantier · prêt après mission';
     else{const w=WS[id],mods=Object.keys(w.eq||{});sub='niv. '+(s.lvl||1)+(mods.length?' '+mods.map(e=>(s.eq||{})[e]?'◆':'◇').join(''):'')}
-    if(id==='cartes'){const nm=(arcNow()?1:0)+((prof.ease||0)>0?1:0)+(prof.extra||[]).length+nChoices();sub=nm+' missions · '+sub}
+    if(id==='quai'){const nm=(arcNow()?1:0)+((prof.ease||0)>0?1:0)+(prof.extra||[]).length+nChoices();sub=nm+' missions au départ'}
     return sub};
   const plq=(id,x,y)=>{const z=ZONES[id],on=wsSel===id,sub=subOf(id),bang=!!WS[id]&&nb(id),off=!!WS[id]&&!st(id),w=Math.max(z.n.length*5.3,sub.length*4.1)+14;
     return '<g class="zone'+(on?' on':'')+'" data-zone="'+id+'" transform="translate('+x+' '+y+')" role="button" tabindex="0" aria-label="'+z.n+'"><rect width="'+w.toFixed(0)+'" height="22" rx="5" fill="#0c2229'+(off?'cc':'ee')+'" stroke="'+(on?'#ffd34d':bang?'#e7b43c':'#d8c08a77')+'" stroke-width="'+(on?1.8:bang?1.3:.7)+'"'+(off?' stroke-dasharray="3 2"':'')+'/><text x="7" y="10" class="zl">'+z.n+'</text><text x="7" y="18.5" class="zs">'+sub+'</text>'+(bang?'<g transform="translate('+w.toFixed(0)+' 0)"><circle r="6" fill="#e7b43c" stroke="#111"/><text y="3.6" text-anchor="middle" font-size="9" font-weight="700" fill="#111">!</text></g>':'')+'</g>'};
@@ -2543,7 +2566,7 @@ function _renderBase(){
       return '<div class="wsrow rec" style="border-left:3px solid '+gRar(g)[1]+'"><span class="gpic sm" style="--rc:'+gRar(g)[1]+';box-shadow:inset 0 0 0 1.5px '+gRar(g)[1]+'">'+itemSVG(g,null,22)+'</span><div><b>'+G.n+' ×'+v+'</b> <span class="sub" style="color:'+gRar(g)[1]+'">· '+gRar(g)[0]+'</span><div class="sub">'+G.d+' Démontage : '+costTxt(salv(g))+'.'+(G.loot?(known?' Plan connu.':' Plan inconnu.'):'')+'</div></div><div class="row" style="flex-wrap:nowrap"><button class="small" data-salv="'+g+'">Démonter</button>'+(((prof.ws.marche||{}).eq||{}).receleur?'<button class="small" data-sell="'+g+'">Vendre '+sellP(g)+' ⛁</button>':'')+(G.loot&&!known&&!G.uniq?'<button class="small" data-study="'+g+'"'+(lab?'':' disabled title="Construisez le laboratoire"')+'>Étudier</button>':'')+'</div></div>'}).join('')+'</details>';
   {const hd=$('mhold');hd.appendChild($('mlist'));hd.appendChild($('mbar'))}
   if(wsSel&&!ZONES[wsSel])wsSel=null;const Z=wsSel&&ZONES[wsSel];
-  $('ws').innerHTML='<div class="row" style="justify-content:space-between;align-items:baseline"><b>Le camp du phare</b><span class="sub">Missions : salle des cartes</span></div>'+campSVG()+(!Z?'<div class="zpan zmenu"><b style="font-size:17px">Menu du camp</b><div class="sub" style="font-size:12px">Touchez une salle de la grotte ou choisissez ici.</div><div class="zmg">'+Object.keys(ZONES).map(id=>'<button class="small" data-zone="'+id+'">'+ZONES[id].n+(WS[id]&&!prof.ws[id]?' <span class="sub">(à construire)</span>':'')+'</button>').join('')+'</div></div>':'')+(Z?'<div class="zpan"><div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:17px">'+Z.n+'</b><button class="small" data-zclose="1">Fermer</button></div>'+(wsSel==='cartes'?'<div id="mslot"></div><div class="gph" style="margin-top:14px">Bâtiment</div>':'')+(WS[wsSel]?(prof.ws[wsSel]?'':'<div class="sub">Un bâtiment se construit avec des composants et il est prêt après la mission suivante. On l\'améliore ensuite avec des modules.</div>')+bld(wsSel):'<div class="sub">'+Z.d+'</div>'+(wsSel==='memo'?(prof.memorial.length?prof.memorial.map(m=>'<div class="sub">† '+esc(m.name)+' · niveau '+m.lvl+' · tombé·e à la mission '+m.mission+'</div>').join(''):'<div class="sub">Aucun nom pour l\'instant.</div>'):'')+(Z.go?'<button class="small" style="margin-top:6px" data-zgo="'+Z.go+'">'+Z.b+'</button>':''))+'</div>':'');
+  $('ws').innerHTML='<div class="row" style="justify-content:space-between;align-items:baseline"><b>Le camp du phare</b><span class="sub">Missions : quai</span></div>'+campSVG()+(!Z?'<div class="zpan zmenu"><b style="font-size:17px">Menu du camp</b><div class="sub" style="font-size:12px">Touchez une salle de la grotte ou choisissez ici.</div><div class="zmg">'+Object.keys(ZONES).map(id=>'<button class="small" data-zone="'+id+'">'+ZONES[id].n+(WS[id]&&!prof.ws[id]?' <span class="sub">(à construire)</span>':'')+'</button>').join('')+'</div></div>':'')+(Z?'<div class="zpan"><div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:17px">'+Z.n+'</b><button class="small" data-zclose="1">Fermer</button></div>'+(wsSel==='quai'?'<div id="mslot"></div>':'')+(wsSel==='cartes'?'<div class="sub" style="margin-bottom:6px">On part du <b>Quai des missions</b>. La Salle des cartes, une fois construite, y ajoute le détail de chaque mission (ennemis, quête secondaire, terrain) ; son antenne radio donne une mission de plus au choix.</div>':'')+(WS[wsSel]?(prof.ws[wsSel]?'':'<div class="sub">Un bâtiment se construit avec des composants et il est prêt après la mission suivante. On l\'améliore ensuite avec des modules.</div>')+bld(wsSel)+(Z.go?'<div class="sub" style="margin-top:6px">'+Z.d+'</div><button class="small" style="margin-top:6px" data-zgo="'+Z.go+'">'+Z.b+'</button>':''):'<div class="sub">'+Z.d+'</div>'+(wsSel==='memo'?(prof.memorial.length?prof.memorial.map(m=>'<div class="sub">† '+esc(m.name)+' · niveau '+m.lvl+' · tombé·e à la mission '+m.mission+'</div>').join(''):'<div class="sub">Aucun nom pour l\'instant.</div>'):'')+(Z.go?'<button class="small" style="margin-top:6px" data-zgo="'+Z.go+'">'+Z.b+'</button>':''))+'</div>':'');
   {const cv=document.querySelector('.cavev');if(cv)cabFollow(cv,true);}
   {const sl=$('mslot');if(sl){sl.appendChild($('mlist'));sl.appendChild($('mbar'))}}
   {const mk=prof.ws.marche&&prof.ws.marche.state==='built'&&wsSel==='marche',el=$('market');el.style.display=mk?'block':'none';
@@ -2569,7 +2592,7 @@ $('stock').onclick=e=>{if(e.target.closest('.stc.empty')&&stS){stS=null;stCmp=nu
     const same=stS&&stS.t===t&&stS.k===k;stS=same?null:{t,k};stCmp=null;renderBase();if(!same)setTimeout(()=>{const p=$('stdet');if(p)p.scrollIntoView({behavior:'smooth',block:'nearest'})},30);return}
   const cb=e.target.closest('[data-cmp]');if(cb){stCmp=stCmp?null:{w:null};renderBase();return}
   const cw=e.target.closest('[data-cmpw]');if(cw){const [k,who]=cw.dataset.cmpw.split('|');stCmp=stCmp&&stCmp.w===k&&stCmp.lbl===who?{w:null}:{w:k,lbl:who};renderBase();return}const b=e.target.closest('button[data-salv],button[data-sell],button[data-study]');if(b)$('ws').onclick(e)};
-$('ws').onclick=e=>{const z=e.target.closest('[data-zone]');if(z){const zz=z.dataset.zone==='quai'?'cartes':z.dataset.zone;wsSel=wsSel===zz?null:zz;renderBase();if(wsSel)setTimeout(()=>{const p=document.querySelector('.zpan');if(p)p.scrollIntoView({behavior:'smooth',block:'nearest'})},30);return}
+$('ws').onclick=e=>{const z=e.target.closest('[data-zone]');if(z){const zz=z.dataset.zone;wsSel=wsSel===zz?null:zz;renderBase();if(wsSel)setTimeout(()=>{const p=document.querySelector('.zpan');if(p)p.scrollIntoView({behavior:'smooth',block:'nearest'})},30);return}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.zclose){wsSel=null;renderBase();return}
   if(b.dataset.zgo){const t=$(b.dataset.zgo);if(t){t.style.display=t.style.display==='none'?'block':t.style.display;t.scrollIntoView({behavior:'smooth',block:'start'})}return}
@@ -3171,7 +3194,7 @@ function specials(u){
   return out;
 }
 /* le saut coûte toujours 1 action ; escalade et tyrolienne (cordes) : 2 actions en Novice */
-const specCost=(u,kind)=>kind==='Saut'||cordLv(u.mast.cordes||0)||hasG(u,'grappin')||has(u,'piedleger')?1:2;
+const specCost=(u,kind)=>kind==='Saut'||kind==='Tyrolienne'||cordLv(u.mast.cordes||0)||hasG(u,'grappin')||has(u,'piedleger')?1:2;
 async function doSpecial(s,k,kind){
   s.ap-=specCost(s,kind);if(kind!=='Saut')s.mx.cordes=(s.mx.cordes||0)+1;s.guard=false;s.moved=true;mode=null;
   if(kind==='Pose de tyrolienne'){zip={a:s.y*W+s.x,b:k};text(s.x,s.y,'Tyrolienne posée','#ffd34d');await sleep(400)}
@@ -4023,7 +4046,7 @@ $('fbgo').onclick=async()=>{const t=$('fbt').value.trim();if(!t){$('fbmsg').text
     $('fbt').value='';$('fbx').classList.remove('on');banner('Commentaire envoyé')}
   catch(e){$('fbgo').disabled=false;$('fbmsg').textContent=e&&e.code==='consent_required'?'Autorisez la page à commenter pour vous, puis renvoyez. Votre texte est gardé.':'Pas envoyé ('+(e&&e.code||'erreur')+'). Votre texte est gardé.'}};
 /* ---------- Version installable (GitHub Pages) : plein écran, icône, avis de mise à jour ---------- */
-const BUILD='v30.5';
+const BUILD='v30.6';
 (function(){const GH=/github\.io$/.test(location.hostname);if(!GH)return;document.documentElement.classList.add('gh');
   const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
   const ap=document.createElement('link');ap.rel='apple-touch-icon';ap.href='icon-192.png';document.head.appendChild(ap);
