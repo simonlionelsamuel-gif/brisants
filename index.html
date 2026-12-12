@@ -154,7 +154,7 @@ input{flex:1;font:16px Barlow,sans-serif;min-height:48px;border-radius:12px;bord
 .board .zoom{display:none!important}/* zoom au pincement/molette seulement */
 #upd{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:9999;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#1f3a40;border:1px solid #e7b43c;border-radius:12px;padding:10px 12px;color:#f1ead8;font:600 14px Barlow,sans-serif;box-shadow:0 6px 20px #0008}
 #upd button{background:#e7b43c;color:#1b1408;border:0;border-radius:8px;padding:8px 14px;font:700 14px Barlow,sans-serif;min-height:0}
-.gh .fbb{display:none!important}#bld{position:fixed;right:6px;top:calc(2px + env(safe-area-inset-top));font:700 10px Barlow,sans-serif;color:#cfe3e6;background:#0f2a30b0;border-radius:6px;padding:1px 5px;opacity:.75;pointer-events:none;z-index:9998}
+#bld{position:fixed;right:6px;top:calc(2px + env(safe-area-inset-top));font:700 10px Barlow,sans-serif;color:#cfe3e6;background:#0f2a30b0;border-radius:6px;padding:1px 5px;opacity:.75;pointer-events:none;z-index:9998}
 </style>
 </head>
 <body>
@@ -3968,9 +3968,14 @@ function draw(now){if(phase&&units&&units.length&&grid&&grid.length===W*H)try{up
 /* ---------- Commentaire libre ---------- */
 let fbFrom='base';const CMT=(window.claude&&claude.use)?claude.use('comments').catch(()=>null):Promise.resolve(null),AST=(window.claude&&claude.use)?claude.use('assets').catch(()=>null):Promise.resolve(null);
 function fbContext(){if(fbFrom==='game'&&MAP)return 'Mission '+(prof.missions+1)+' · '+MAP.name+' · tour '+turn+(sel?' · '+sel.name+' sélectionné·e':'');return 'Au phare'+(prof?' · '+prof.name+' · mission '+(prof.missions+1):'')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(!b)return;fbFrom=b.dataset.fb;$('fbctx').textContent='Contexte joint : '+fbContext()+'. Envoyé directement à Claude, qui le traite.';$('fbshotl').style.display=fbFrom==='game'?'flex':'none';$('fbmsg').textContent='';$('fbgo').disabled=false;$('fbx').classList.add('on');setTimeout(()=>$('fbt').focus(),50)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(!b)return;fbFrom=b.dataset.fb;const GHm=/github\.io$/.test(location.hostname);$('fbctx').textContent='Contexte joint : '+fbContext()+(GHm?'. Ouvre un ticket GitHub pré-rempli : appuie sur « Submit new issue ». Claude le lit dans l\'heure.':'. Envoyé directement à Claude, qui le traite.');$('fbshotl').style.display=fbFrom==='game'&&!GHm?'flex':'none';$('fbmsg').textContent='';$('fbgo').disabled=false;$('fbx').classList.add('on');setTimeout(()=>$('fbt').focus(),50)});
 $('fbno').onclick=()=>$('fbx').classList.remove('on');
 $('fbgo').onclick=async()=>{const t=$('fbt').value.trim();if(!t){$('fbmsg').textContent='Écrivez quelque chose d\'abord.';return}
+  /* appli installée (GitHub Pages) : le commentaire devient un ticket GitHub pré-rempli, relevé chaque heure par Claude */
+  if(/github\.io$/.test(location.hostname)){const ctx=fbContext(),title=t.replace(/\s+/g,' ').slice(0,70)+(t.length>70?'…':''),
+      body=t+'\n\n---\nContexte : '+ctx+'\nVersion : '+(typeof BUILD!=='undefined'?BUILD:'?')+' · écran '+innerWidth+'×'+innerHeight+(fbFrom==='game'?' · zoom '+Math.round((typeof zoom!=='undefined'?zoom:1)*100)+' %':'')+'\nEnvoyé depuis l\'appli Brisants.';
+    window.open('https://github.com/simonlionelsamuel-gif/brisants/issues/new?labels=retour&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),'_blank');
+    $('fbt').value='';$('fbx').classList.remove('on');banner('Ticket prêt : valide-le sur GitHub');return}
   const c=await CMT;if(!c){$('fbmsg').textContent='Les commentaires ne sont pas disponibles ici. Votre texte est gardé.';return}
   $('fbgo').disabled=true;$('fbmsg').textContent='Envoi à Claude…';
   try{const anchor=await c.anchorFor(fbFrom==='game'?$('cv'):$('base'));let shot='';
