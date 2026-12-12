@@ -152,8 +152,8 @@ input{flex:1;font:16px Barlow,sans-serif;min-height:48px;border-radius:12px;bord
 #res div{padding:6px 0;border-bottom:1px solid #2d5f68}
 .lvup{color:var(--gold);font-weight:600}
 .board .zoom{display:none!important}/* zoom au pincement/molette seulement */
-#upd{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:9999;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#1f3a40;border:1px solid #e7b43c;border-radius:12px;padding:10px 12px;color:#f1ead8;font:600 14px Barlow,sans-serif;box-shadow:0 6px 20px #0008}
-#upd button{background:#e7b43c;color:#1b1408;border:0;border-radius:8px;padding:8px 14px;font:700 14px Barlow,sans-serif;min-height:0}
+#upd{position:fixed;left:8px;right:8px;top:calc(22px + env(safe-area-inset-top));box-sizing:border-box;max-width:calc(100vw - 16px);z-index:9999;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#1f3a40;border:1px solid #e7b43c;border-radius:12px;padding:10px 12px;color:#f1ead8;font:600 14px Barlow,sans-serif;box-shadow:0 6px 20px #0008}
+#upd>span{flex:1 1 auto;min-width:0;line-height:1.25}#upd small{display:block;font:500 12px Barlow,sans-serif;opacity:.85;margin-top:2px;overflow-wrap:anywhere}#upd button{flex:none;white-space:nowrap;background:#e7b43c;color:#1b1408;border:0;border-radius:8px;padding:8px 14px;font:700 14px Barlow,sans-serif;min-height:0}
 #bld{position:fixed;right:6px;top:calc(2px + env(safe-area-inset-top));font:700 10px Barlow,sans-serif;color:#cfe3e6;background:#0f2a30b0;border-radius:6px;padding:1px 5px;opacity:.75;pointer-events:none;z-index:9998}
 </style>
 </head>
@@ -4023,7 +4023,7 @@ $('fbgo').onclick=async()=>{const t=$('fbt').value.trim();if(!t){$('fbmsg').text
     $('fbt').value='';$('fbx').classList.remove('on');banner('Commentaire envoyé')}
   catch(e){$('fbgo').disabled=false;$('fbmsg').textContent=e&&e.code==='consent_required'?'Autorisez la page à commenter pour vous, puis renvoyez. Votre texte est gardé.':'Pas envoyé ('+(e&&e.code||'erreur')+'). Votre texte est gardé.'}};
 /* ---------- Version installable (GitHub Pages) : plein écran, icône, avis de mise à jour ---------- */
-const BUILD='v30.4';
+const BUILD='v30.5';
 (function(){const GH=/github\.io$/.test(location.hostname);if(!GH)return;document.documentElement.classList.add('gh');
   const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
   const ap=document.createElement('link');ap.rel='apple-touch-icon';ap.href='icon-192.png';document.head.appendChild(ap);
@@ -4031,7 +4031,7 @@ const BUILD='v30.4';
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   let shown=false;
   async function check(){if(shown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD)show(j)}catch(e){}}
-  function show(j){shown=true;const d=document.createElement('div');d.id='upd';d.innerHTML='<span>Nouvelle version disponible'+(j.n?' : <b>'+j.n+'</b>':'')+'</span><button>Relancer</button>';document.body.appendChild(d);
+  function show(j){shown=true;const d=document.createElement('div');d.id='upd';const nt=String(j.n||'').replace(/^v[\d.]+\s*·\s*/,'');d.innerHTML='<span>Nouvelle version <b>'+(j.v||'')+'</b> disponible'+(nt?'<small>'+nt+'</small>':'')+'</span><button>Relancer</button>';document.body.appendChild(d);
     d.querySelector('button').onclick=async()=>{d.querySelector('button').textContent='…';try{if(window.caches){for(const k of await caches.keys())await caches.delete(k)}const rg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(rg)await rg.update()}catch(e){}location.reload()}}
   check();setInterval(check,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
   const tag=document.createElement('div');tag.id='bld';tag.textContent=BUILD;document.body.appendChild(tag)})();
