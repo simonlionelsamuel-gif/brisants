@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3b44"/><stop offset="1" stop-color="#2f5a5f"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8a96"/><stop offset="1" stop-color="#14525e"/></linearGradient>
+<radialGradient id="glow" cx="256" cy="150" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="url(#sky)"/>
+<path d="M256 150 L512 70 L512 200 Z" fill="#ffe9a8" opacity=".22"/>
+<path d="M256 150 L0 90 L0 210 Z" fill="#ffe9a8" opacity=".15"/>
+<circle cx="256" cy="150" r="120" fill="url(#glow)"/>
+<path d="M150 390 L180 300 L230 290 L282 292 L330 300 L370 395 Z" fill="#3a3530" stroke="#120e0a" stroke-width="7" stroke-linejoin="round"/>
+<path d="M205 300 L218 170 L294 170 L307 300 Z" fill="#f1ead8" stroke="#120e0a" stroke-width="7" stroke-linejoin="round"/>
+<path d="M210.5 245 L301.5 245 L304 272 L208 272 Z" fill="#c0392b"/>
+<path d="M214.6 200 L297.4 200 L299.5 222 L212.5 222 Z" fill="#c0392b"/>
+<path d="M205 300 L218 170 L294 170 L307 300 Z" fill="none" stroke="#120e0a" stroke-width="7" stroke-linejoin="round"/>
+<rect x="206" y="158" width="100" height="14" rx="3" fill="#2a2622" stroke="#120e0a" stroke-width="5"/>
+<rect x="224" y="118" width="64" height="42" rx="4" fill="#ffd34d" stroke="#120e0a" stroke-width="7"/>
+<path d="M245 118 V160 M267 118 V160" stroke="#120e0a" stroke-width="5"/>
+<path d="M216 120 Q256 78 296 120 Z" fill="#c0392b" stroke="#120e0a" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="256" cy="86" r="7" fill="#120e0a"/>
+<rect x="246" y="252" width="20" height="40" rx="9" fill="#2a2622"/>
+<path d="M0 360 Q64 330 128 360 T256 360 T384 360 T512 360 V512 H0 Z" fill="url(#sea)" stroke="#120e0a" stroke-width="7"/>
+<path d="M40 330 Q90 270 150 320 Q120 300 98 320 Q70 345 40 330 Z" fill="#f4fbfb" stroke="#120e0a" stroke-width="6" stroke-linejoin="round"/>
+<path d="M330 325 Q400 250 470 315 Q430 295 405 318 Q370 345 330 325 Z" fill="#f4fbfb" stroke="#120e0a" stroke-width="6" stroke-linejoin="round"/>
+<path d="M30 420 Q70 405 110 420 M180 440 Q230 422 280 440 M350 418 Q400 402 450 418" fill="none" stroke="#e6f6f8" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+<path d="M70 470 Q110 458 150 470 M300 478 Q340 466 380 478" fill="none" stroke="#e6f6f8" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+</svg>
